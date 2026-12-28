@@ -3,853 +3,570 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JFLTC — English Command & Learning Platform</title>
+  <title>JFLTC — Supabase Role-Based English Command Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --panel-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.2);
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, #0b1120 58%);
+      color: #f8fafc;
       min-height: 100vh;
     }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       backdrop-filter: blur(12px);
-      background: rgba(11, 17, 32, 0.85);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      background: #0f172a;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      letter-spacing: 0.03em;
-    }
-
-    .brand p {
-      margin: 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    button, select, input, textarea {
-      font-family: inherit;
-      color: var(--text);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-    }
-
-    button {
-      cursor: pointer;
-      transition: transform 0.08s ease, background 0.15s ease;
-    }
-
-    button:hover {
-      background: #334155;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    button.primary {
-      background: #0284c7;
-      border-color: #38bdf8;
-      font-weight: 600;
-    }
-
-    button.success {
-      background: #15803d;
-      border-color: #22c55e;
-      font-weight: 600;
-    }
-
-    button.danger {
-      background: #991b1b;
-      border-color: #ef4444;
-    }
-
-    .role-pill {
-      display: inline-flex;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .role-pill button {
-      border: none;
-      background: transparent;
-      border-radius: 999px;
-      padding: 6px 14px;
-      color: var(--muted);
-    }
-
-    .role-pill button.active {
-      background: var(--accent);
-      color: #061220;
-      font-weight: 700;
-    }
-
-    .layout {
-      max-width: 1200px;
-      margin: 22px auto;
-      padding: 0 18px 48px;
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    aside.sidebar {
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      height: fit-content;
-    }
-
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      margin-bottom: 8px;
-      background: transparent;
-      border: 1px solid transparent;
-    }
-
-    .nav-btn.active {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.5);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .stats-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat {
-      background: var(--panel-2);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .stat .label {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .stat .val {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    main.content {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .card {
-      background: rgba(17, 24, 39, 0.9);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .card h2, .card h3 {
-      margin-top: 0;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      margin-right: 6px;
-    }
-
-    .mfup-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
-    }
-
-    .mfup-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .mfup-item strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 4px;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-    }
-
-    .word-pool, .answer-tray {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 52px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px dashed var(--border);
-      background: rgba(15, 23, 42, 0.65);
-      margin-bottom: 12px;
-    }
-
-    .quiz-option {
-      display: block;
-      width: 100%;
-      text-align: left;
-      margin-bottom: 8px;
-    }
-
-    .quiz-option.selected {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 9px 8px;
-      text-align: left;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-    }
-
-    .studio-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0;
-    }
-
-    .studio-tabs button.active {
-      background: var(--accent);
-      color: #061220;
-      font-weight: 700;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .form-grid label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: #0f172a;
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      pointer-events: none;
-      z-index: 99;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hidden {
-      display: none !important;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand">
-      <img
-        id="jfltcLogoImg"
-        src="461329982_495570356633675_8778554346420172029_n.jpg"
-        alt="JFLTC Emblem"
-        onerror="this.style.display='none'"
-      />
-      <div>
-        <h1>JFLTC English Command Platform</h1>
-        <p id="syncStatusText">Books, drills, scramble arena, quiz &amp; Instructor Lesson Studio</p>
-      </div>
-    </div>
-
-    <div class="controls">
-      <select id="bookSelector" aria-label="Select Book"></select>
-      <div class="role-pill" role="group" aria-label="Role switcher">
-        <button id="roleStudentBtn" class="active" onclick="setRole('student')">Student</button>
-        <button id="roleTeacherBtn" onclick="setRole('teacher')">Teacher</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="layout">
-    <aside class="sidebar">
-      <button class="nav-btn active" data-tab="explain" onclick="switchTab('explain')">1. Grammar Explain (MFUP)</button>
-      <button class="nav-btn" data-tab="exercise" onclick="switchTab('exercise')">2. Guided Exercises</button>
-      <button class="nav-btn" data-tab="game" onclick="switchTab('game')">3. Sentence Scramble</button>
-      <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">4. Timed Quiz</button>
-      <button class="nav-btn" id="teacherNavBtn" data-tab="teacher" onclick="switchTab('teacher')">5. Teacher Monitor &amp; Studio</button>
-
-      <div class="stats-box">
-        <div class="stat">
-          <div class="label">Drills Done</div>
-          <div class="val" id="completedCount">0</div>
-        </div>
-        <div class="stat">
-          <div class="label">High Score</div>
-          <div class="val" id="gameHighScore">0</div>
+<body class="antialiased">
+  <!-- Auth Gate Overlay -->
+  <div id="authGate" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center gap-3 mb-6">
+        <img
+          src="461329982_495570356633675_8778554346420172029_n.jpg"
+          alt="JFLTC Emblem"
+          class="w-12 h-12 rounded-full object-cover border-2 border-sky-400 bg-slate-900"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">JFLTC Command Platform</h1>
+          <p class="text-xs text-slate-400">Powered by Supabase Auth &amp; Role Security</p>
         </div>
       </div>
-    </aside>
 
-    <main class="content">
-      <!-- SECTION 1: GRAMMAR EXPLAIN -->
-      <section id="tab-explain" class="card">
-        <div id="lessonBadges"></div>
-        <h2 id="lessonTitle">Loading lesson...</h2>
-        <div class="mfup-grid">
-          <div class="mfup-item"><strong>Meaning</strong><div id="mfupMeaning"></div></div>
-          <div class="mfup-item"><strong>Form</strong><div id="mfupForm"></div></div>
-          <div class="mfup-item"><strong>Use</strong><div id="mfupUse"></div></div>
-          <div class="mfup-item"><strong>Phonology</strong><div id="mfupPhonology"></div></div>
+      <div class="flex gap-2 mb-5 bg-slate-900/90 p-1 rounded-xl border border-slate-700/70">
+        <button id="modeSignInBtn" type="button" onclick="setAuthMode('signin')" class="flex-1 py-2 text-sm font-semibold rounded-lg bg-sky-600 text-white transition">Sign In</button>
+        <button id="modeRegisterBtn" type="button" onclick="setAuthMode('register')" class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-300 hover:bg-slate-800 transition">Create Account</button>
+      </div>
+
+      <form id="authForm" class="space-y-4" onsubmit="handleAuthSubmit(event)">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+          <input id="authEmail" type="email" required placeholder="cadet@jfltc.edu" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-400" />
         </div>
-        <h3>Examples</h3>
-        <ul id="lessonExamples"></ul>
-        <h3>Concept Checking Questions (CCQs)</h3>
-        <ul id="lessonCCQs"></ul>
-      </section>
-
-      <!-- SECTION 2: EXERCISES -->
-      <section id="tab-exercise" class="card hidden">
-        <h2>Guided Exercises</h2>
-        <p style="color: var(--muted);">Complete each drill and check your answer.</p>
-        <div id="exercisesList"></div>
-      </section>
-
-      <!-- SECTION 3: GAME -->
-      <section id="tab-game" class="card hidden">
-        <h2>Sentence Scramble Arena</h2>
-        <div id="gameMeta" style="margin-bottom: 10px;"></div>
-        <p id="gameHint" style="color: var(--muted);"></p>
-        <div class="answer-tray" id="answerTray"></div>
-        <div class="word-pool" id="wordPool"></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="success" onclick="checkGameAnswer()">Check Sentence</button>
-          <button onclick="loadGameRound()">Reset Round</button>
-          <button class="primary" onclick="nextGameRound()">Next Round</button>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+          <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-400" />
         </div>
-        <p id="gameFeedback" style="margin-top:12px; font-weight:600;"></p>
-      </section>
 
-      <!-- SECTION 4: QUIZ -->
-      <section id="tab-quiz" class="card hidden">
-        <h2>Timed Command Quiz</h2>
-        <div id="quizContainer"></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-          <button class="success" onclick="submitQuiz()">Submit Quiz</button>
-          <button onclick="renderQuiz()">Restart Quiz</button>
-        </div>
-        <p id="quizResult" style="margin-top:12px; font-weight:700;"></p>
-      </section>
-
-      <!-- SECTION 5: TEACHER MONITOR & LESSON STUDIO -->
-      <section id="tab-teacher" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div id="registerFields" class="hidden space-y-3 pt-1">
           <div>
-            <h2>Teacher Monitor &amp; Instructor Lesson Studio</h2>
-            <p style="color:var(--muted); margin:0;">Author lessons for all 4 sections, export <code>jfltc-lessons.json</code>, and export student CSVs.</p>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Full Name / Rank</label>
+            <input id="authName" type="text" placeholder="Lt. Bat / Cadet Sarah" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-400" />
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="primary" onclick="exportGradebookCSV()">Export CSV</button>
-            <button class="success" onclick="exportLessonsJSON()">Export JSON</button>
-            <button onclick="document.getElementById('importJsonInput').click()">Import JSON</button>
-            <input id="importJsonInput" type="file" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
-            <button class="danger" onclick="resetDefaults()">Reset Defaults</button>
-          </div>
+          <p class="text-[11px] text-slate-400">New accounts start as <span class="text-sky-300 font-semibold">student</span>. You promote your own account to <span class="text-amber-300 font-semibold">instructor</span> inside Supabase Table Editor → <code>profiles</code>.</p>
         </div>
 
-        <h3 style="margin-top:20px;">Cohort Roster</h3>
-        <table>
-          <thead>
-            <tr><th>Student</th><th>Session</th><th>Quiz Score</th><th>Status</th></tr>
-          </thead>
-          <tbody id="rosterBody"></tbody>
-        </table>
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 font-semibold text-sm transition">Sign In</button>
+      </form>
 
-        <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;" />
-
-        <div id="studioLockBanner" class="mfup-item" style="margin-bottom:16px;">
-          <strong>Studio PIN Lock</strong>
-          <p style="margin:6px 0; color:var(--muted);">Default PIN is <code>1945</code>. Unlock to edit lessons, exercises, game rounds, and quiz questions.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input id="studioPinInput" type="password" placeholder="Enter PIN (1945)" />
-            <button class="primary" onclick="unlockStudio()">Unlock Studio</button>
-            <button onclick="togglePinLock()">Toggle PIN Lock</button>
-          </div>
-        </div>
-
-        <div id="studioWorkspace">
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-            <label style="color:var(--muted);">
-              Editing Book:
-              <select id="studioBookSelect" onchange="loadStudioBook(this.value)"></select>
-            </label>
-            <button class="primary" onclick="createNewBook()">+ New Book</button>
-            <button onclick="duplicateCurrentBook()">Duplicate</button>
-            <button class="danger" onclick="deleteCurrentBook()">Delete Book</button>
-          </div>
-
-          <div class="studio-tabs">
-            <button id="studioTabExplain" class="active" onclick="switchStudioTab('explain')">Grammar Explain</button>
-            <button id="studioTabExercises" onclick="switchStudioTab('exercises')">Exercises</button>
-            <button id="studioTabGames" onclick="switchStudioTab('games')">Game Rounds</button>
-            <button id="studioTabQuiz" onclick="switchStudioTab('quiz')">Quiz Bank</button>
-          </div>
-
-          <!-- Studio: Grammar Explain -->
-          <div id="studioPanelExplain">
-            <div class="form-grid">
-              <label>Book Key<input id="editBookKey" placeholder="Book 7" /></label>
-              <label>Level Badge<input id="editBookLevel" placeholder="ECL B1" /></label>
-              <label>Lesson Title<input id="editBookTitle" placeholder="Reported Speech" /></label>
-              <label>Signal Words (comma-separated)<input id="editBookSignals" placeholder="said, reported, told" /></label>
-            </div>
-            <div class="form-grid">
-              <label>Meaning<input id="editMeaning" /></label>
-              <label>Form<input id="editForm" /></label>
-              <label>Use<input id="editUse" /></label>
-              <label>Phonology<input id="editPhonology" /></label>
-            </div>
-            <div class="form-grid">
-              <label>Examples (one per line)<textarea id="editExamples"></textarea></label>
-              <label>CCQs (one per line: Question | Answer)<textarea id="editCCQs"></textarea></label>
-            </div>
-            <button class="success" onclick="saveGrammarStudio()">Save Grammar Explain</button>
-          </div>
-
-          <!-- Studio: Exercises -->
-          <div id="studioPanelExercises" class="hidden">
-            <div id="studioExercisesList"></div>
-            <button class="primary" style="margin-top:10px;" onclick="addStudioExercise()">+ Add Drill</button>
-          </div>
-
-          <!-- Studio: Games -->
-          <div id="studioPanelGames" class="hidden">
-            <div id="studioGamesList"></div>
-            <button class="primary" style="margin-top:10px;" onclick="addStudioGame()">+ Add Game Round</button>
-          </div>
-
-          <!-- Studio: Quiz -->
-          <div id="studioPanelQuiz" class="hidden">
-            <div id="studioQuizList"></div>
-            <button class="primary" style="margin-top:10px;" onclick="addStudioQuizItem()">+ Add Quiz Question</button>
-          </div>
-        </div>
-      </section>
-    </main>
+      <div id="authMessage" class="mt-4 text-xs text-rose-300 min-h-[18px]"></div>
+      <div id="configWarning" class="mt-3 text-[11px] text-amber-300/90 bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 hidden">
+        Paste your <strong>SUPABASE_URL</strong> and <strong>SUPABASE_ANON_KEY</strong> at the top of the script before uploading to GitHub.
+      </div>
+    </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- Main Authenticated App -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-20 glass-panel border-b border-slate-700/70 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img
+          src="461329982_495570356633675_8778554346420172029_n.jpg"
+          alt="JFLTC Emblem"
+          class="w-10 h-10 rounded-full object-cover border-2 border-sky-400 bg-slate-900"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold">JFLTC Command Platform</h1>
+            <span id="roleBadge" class="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40">STUDENT</span>
+          </div>
+          <p id="userIdentityText" class="text-xs text-slate-400 truncate max-w-[260px] sm:max-w-md"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <select id="bookSelector" onchange="onBookChange()" class="rounded-xl bg-slate-800 border border-slate-600 px-3 py-2 text-sm"></select>
+        <button type="button" onclick="signOutUser()" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-2 text-sm font-medium">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-4 gap-6 flex-1">
+      <aside class="glass-panel rounded-2xl p-4 h-fit space-y-2">
+        <button type="button" data-tab="explain" onclick="switchTab('explain')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium bg-sky-500/15 text-sky-300 border border-sky-400/40">1. Grammar Explain</button>
+        <button type="button" data-tab="exercise" onclick="switchTab('exercise')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80">2. Guided Exercises</button>
+        <button type="button" data-tab="game" onclick="switchTab('game')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80">3. Sentence Scramble</button>
+        <button type="button" data-tab="quiz" onclick="switchTab('quiz')" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80">4. Timed Quiz</button>
+
+        <!-- Hidden for student accounts; writes also blocked by Supabase RLS -->
+        <button id="studioNavBtn" type="button" data-tab="studio" onclick="switchTab('studio')" class="nav-btn hidden w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/40 hover:bg-amber-500/20">
+          5. Instructor Studio
+        </button>
+
+        <div class="pt-4 mt-4 border-t border-slate-700/70 grid grid-cols-2 gap-2.5">
+          <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Drills Done</div>
+            <div id="drillsDoneVal" class="text-lg font-bold text-emerald-400">0</div>
+          </div>
+          <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Best Score</div>
+            <div id="bestScoreVal" class="text-lg font-bold text-sky-400">0</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-3 space-y-6">
+        <!-- 1. Grammar Explain -->
+        <section id="tab-explain" class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
+          <div id="lessonBadges" class="flex flex-wrap gap-2"></div>
+          <h2 id="lessonTitle" class="text-xl sm:text-2xl font-bold">Loading...</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs uppercase tracking-wider text-sky-400 font-semibold mb-1">Meaning</div>
+              <div id="mfupMeaning" class="text-sm text-slate-200"></div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs uppercase tracking-wider text-sky-400 font-semibold mb-1">Form</div>
+              <div id="mfupForm" class="text-sm text-slate-200"></div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs uppercase tracking-wider text-sky-400 font-semibold mb-1">Use</div>
+              <div id="mfupUse" class="text-sm text-slate-200"></div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs uppercase tracking-wider text-sky-400 font-semibold mb-1">Phonology</div>
+              <div id="mfupPhonology" class="text-sm text-slate-200"></div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-slate-300 mb-2">Examples</h3>
+            <ul id="lessonExamples" class="list-disc list-inside space-y-1.5 text-sm text-slate-200"></ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-slate-300 mb-2">Concept Checking Questions (CCQs)</h3>
+            <ul id="lessonCCQs" class="list-disc list-inside space-y-1.5 text-sm text-slate-300"></ul>
+          </div>
+        </section>
+
+        <!-- 2. Exercises -->
+        <section id="tab-exercise" class="glass-panel rounded-2xl p-5 sm:p-6 hidden space-y-4">
+          <h2 class="text-xl font-bold">Guided Exercises</h2>
+          <div id="exercisesList" class="space-y-3"></div>
+        </section>
+
+        <!-- 3. Game -->
+        <section id="tab-game" class="glass-panel rounded-2xl p-5 sm:p-6 hidden space-y-4">
+          <h2 class="text-xl font-bold">Sentence Scramble Arena</h2>
+          <div id="gameMeta" class="flex flex-wrap gap-2"></div>
+          <p id="gameHint" class="text-sm text-slate-400"></p>
+          <div id="answerTray" class="min-h-[56px] p-3 rounded-xl border border-dashed border-slate-600 bg-slate-950/60 flex flex-wrap gap-2"></div>
+          <div id="wordPool" class="min-h-[56px] p-3 rounded-xl border border-slate-700 bg-slate-900/60 flex flex-wrap gap-2"></div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="checkGameAnswer()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">Check Sentence</button>
+            <button type="button" onclick="loadGameRound()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium">Reset</button>
+            <button type="button" onclick="nextGameRound()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-sm font-semibold">Next Round</button>
+          </div>
+          <p id="gameFeedback" class="text-sm font-semibold"></p>
+        </section>
+
+        <!-- 4. Quiz -->
+        <section id="tab-quiz" class="glass-panel rounded-2xl p-5 sm:p-6 hidden space-y-4">
+          <h2 class="text-xl font-bold">Timed Command Quiz</h2>
+          <div id="quizContainer" class="space-y-3"></div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="submitQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">Submit Quiz</button>
+            <button type="button" onclick="renderQuiz()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium">Restart</button>
+          </div>
+          <p id="quizResult" class="text-sm font-bold text-sky-300"></p>
+        </section>
+
+        <!-- 5. Instructor-Only Lesson Studio -->
+        <section id="tab-studio" class="glass-panel rounded-2xl p-5 sm:p-6 hidden space-y-5 border-amber-500/40">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-amber-300">Instructor Lesson Studio</h2>
+              <p class="text-xs text-slate-400">Publishes straight to Supabase. Students see updates automatically.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="addNewBookInStudio()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-semibold">+ New Book</button>
+              <button type="button" onclick="publishAllToSupabase()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold">Publish All Sections</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Book Key</label>
+              <input id="studioBookKey" type="text" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Level Badge</label>
+              <input id="studioLevel" type="text" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">Lesson Title</label>
+              <input id="studioTitle" type="text" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Meaning</label>
+              <textarea id="studioMeaning" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Form</label>
+              <textarea id="studioForm" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Use</label>
+              <textarea id="studioUse" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Phonology</label>
+              <textarea id="studioPhonology" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">Examples (one per line)</label>
+              <textarea id="studioExamples" rows="3" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">CCQs (one per line)</label>
+              <textarea id="studioCCQs" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+              <label class="block text-xs font-semibold text-sky-300 mb-1">Exercises JSON Array</label>
+              <textarea id="studioExercisesJson" rows="7" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-xs font-mono"></textarea>
+            </div>
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+              <label class="block text-xs font-semibold text-sky-300 mb-1">Game Rounds JSON Array</label>
+              <textarea id="studioGamesJson" rows="7" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-xs font-mono"></textarea>
+            </div>
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+              <label class="block text-xs font-semibold text-sky-300 mb-1">Quiz Bank JSON Array</label>
+              <textarea id="studioQuizJson" rows="7" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-xs font-mono"></textarea>
+            </div>
+          </div>
+
+          <div id="studioStatus" class="text-xs text-emerald-300"></div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'jfltc_platform_state_v1';
-    const CUSTOM_LESSONS_KEY = 'jfltc_custom_lessons_v1';
-    const STUDIO_SECURITY_KEY = 'jfltc_studio_security_v1';
+    // =========================================================================
+    // PASTE YOUR SUPABASE PROJECT URL AND ANON PUBLIC KEY HERE
+    // (Never paste your service_role secret key!)
+    // =========================================================================
+    const SUPABASE_URL = "https://ttkfgfsdmplbbbkqblrz.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0a2ZnZnNkbXBsYmJia3FibHJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Mzk2NTAsImV4cCI6MjExNDAxNTY1MH0.zet3zbVzh7_I4JdeeEVNcN25zCYTu8U-h2dMoouuzFA";
 
-    // Default seed data (fallback if jfltc-lessons.json is absent)
-    const defaultGrammarLessons = {
-      'Book 1': {
-        level: 'ECL A1',
-        title: 'Present Simple — Daily Routines',
-        signals: ['every day', 'usually', 'at 0600'],
-        meaning: 'Describes habitual actions and current facts.',
-        form: 'Subject + base verb (or verb + s/es for he/she/it)',
-        use: 'Schedules, duty rosters, and daily briefings.',
-        phonology: 'Final /s/, /z/, or /ɪz/ sound on third-person verbs.',
-        examples: ['Cadets <strong>report</strong> to the parade ground at 0600.', 'The instructor <strong>checks</strong> attendance.'],
-        ccqs: ['Is this happening right now or every day? | Every day', 'Do we add -s for they? | No']
+    const isConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_ANON_KEY &&
+      SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
+
+    let sb = null;
+    if (isConfigured && window.supabase) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } else {
+      document.getElementById("configWarning").classList.remove("hidden");
+    }
+
+    const defaultCurriculum = {
+      lessons: {
+        "Book 1": {
+          level: "ECL A1",
+          title: "Present Simple — Daily Routines",
+          signals: ["every day", "at 0600"],
+          meaning: "Describes habitual actions and current facts.",
+          form: "Subject + base verb (or verb + s/es for he/she/it)",
+          use: "Schedules, duty rosters, and daily briefings.",
+          phonology: "Final /s/, /z/, or /ɪz/ sound on third-person verbs.",
+          examples: ["Cadets <strong>report</strong> at 0600.", "The instructor <strong>checks</strong> rosters."],
+          ccqs: ["Is this happening right now or every day? | Every day"]
+        }
       },
-      'Book 2': {
-        level: 'ECL A2',
-        title: 'Past Simple — Completed Actions',
-        signals: ['yesterday', 'last week', 'at 1400'],
-        meaning: 'Describes actions finished at a specific past time.',
-        form: 'Subject + past verb (-ed or irregular)',
-        use: 'Incident logs and completed training runs.',
-        phonology: 'Reduced did you /ˈdɪdʒə/ in questions.',
-        examples: ['The squad <strong>completed</strong> the march at 1500.', 'We <strong>briefed</strong> the shift leader.'],
-        ccqs: ['Is the march still going on? | No, it is finished.']
-      }
+      exercises: [
+        { book: "Book 1", prompt: "The officer _____ (arrive) at 0700.", answer: "arrives", hint: "Third-person singular." }
+      ],
+      games: [
+        { topic: "Book 1", words: ["The", "cadet", "reads", "the", "manual."], hint: "Subject + verb + object." }
+      ],
+      quiz: [
+        {
+          book: "Book 1",
+          topic: "Present Simple",
+          text: "Choose the correct sentence:",
+          options: ["He go to lab.", "He goes to lab.", "He going to lab."],
+          correct: 1,
+          explain: "Third-person singular uses 'goes'."
+        }
+      ]
     };
 
-    const defaultExercises = [
-      { book: 'Book 1', prompt: 'The officer _____ (arrive) at 0700 every morning.', answer: 'arrives', hint: 'Third-person singular present simple.' },
-      { book: 'Book 2', prompt: 'Yesterday we _____ (review) the safety checklist.', answer: 'reviewed', hint: 'Past simple regular verb.' }
-    ];
-
-    const defaultGameRounds = [
-      { topic: 'Book 1', words: ['The', 'cadet', 'reads', 'the', 'manual.'], hint: 'Subject + verb + object.' },
-      { topic: 'Book 2', words: ['They', 'finished', 'the', 'drill', 'early.'], hint: 'Past simple sentence.' }
-    ];
-
-    const defaultQuiz = [
-      {
-        book: 'Book 1',
-        topic: 'Present Simple',
-        text: 'Which sentence is grammatically correct?',
-        options: ['He go to lab.', 'He goes to lab.', 'He going to lab.', 'He is go to lab.'],
-        correct: 1,
-        explain: 'Third-person singular uses "goes".'
-      }
-    ];
-
-    const defaultStudents = [
-      { name: 'Cadet Bat-Erdene', session: 'Session 1', score: '92%', status: 'Completed' },
-      { name: 'Lt. Nomin', session: 'Session 1', score: '88%', status: 'Completed' },
-      { name: 'Sgt. Temuulen', session: 'Session 2', score: '—', status: 'In Progress' }
-    ];
-
-    let grammarLessons = structuredClone(defaultGrammarLessons);
-    let exercisesData = structuredClone(defaultExercises);
-    let gameRounds = structuredClone(defaultGameRounds);
-    let questionBank = structuredClone(defaultQuiz);
-    let studentsData = structuredClone(defaultStudents);
-
-    let currentRole = 'student';
-    let currentTab = 'explain';
-    let currentBook = 'Book 1';
+    let currentUser = null;
+    let currentRole = "student";
+    let curriculum = structuredClone(defaultCurriculum);
+    let currentBook = "Book 1";
     let gameIndex = 0;
-    let gameHighScore = 0;
-    let completedExercises = new Set();
-    let selectedTrayWords = [];
+    let selectedTray = [];
     let quizSelections = {};
-    let studioActiveTab = 'explain';
-    let studioEditingBook = 'Book 1';
+    let progress = { drillsDone: 0, bestScore: 0 };
+    let authMode = "signin";
+    let realtimeChannel = null;
 
-    let studioSecurity = {
-      locked: false,
-      pin: '1945',
-      unlocked: true
-    };
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    if (sb) {
+      sb.auth.onAuthStateChange(async (_event, session) => {
+        if (realtimeChannel) {
+          sb.removeChannel(realtimeChannel);
+          realtimeChannel = null;
+        }
+        if (!session?.user) {
+          currentUser = null;
+          currentRole = "student";
+          document.getElementById("appShell").classList.add("hidden");
+          document.getElementById("authGate").classList.remove("hidden");
+          return;
+        }
+        currentUser = session.user;
+        await loadProfileAndCurriculum(session.user);
+      });
     }
 
-    function applyBundleData(data) {
-      if (!data || typeof data !== 'object') return false;
-      let applied = false;
-      if (data.lessons && typeof data.lessons === 'object' && Object.keys(data.lessons).length) {
-        grammarLessons = structuredClone(data.lessons);
-        applied = true;
-      }
-      if (Array.isArray(data.exercises) && data.exercises.length) {
-        exercisesData = structuredClone(data.exercises);
-        applied = true;
-      }
-      if (Array.isArray(data.games) && data.games.length) {
-        gameRounds = structuredClone(data.games);
-        applied = true;
-      }
-      if (Array.isArray(data.quiz) && data.quiz.length) {
-        questionBank = structuredClone(data.quiz);
-        applied = true;
-      }
-      return applied;
-    }
-
-    async function loadState() {
-      let hasLocalCustomLessons = false;
+    async function loadProfileAndCurriculum(user) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const data = JSON.parse(raw);
-          if (Array.isArray(data.studentsData)) studentsData = data.studentsData;
-          if (typeof data.gameHighScore === 'number') gameHighScore = data.gameHighScore;
-          if (Array.isArray(data.completedExercises)) completedExercises = new Set(data.completedExercises);
-          if (data.currentBook) currentBook = data.currentBook;
+        // Fetch profile role from Supabase (RLS restricts reading to own row)
+        let { data: profile } = await sb
+          .from("profiles")
+          .select("role, name")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        // Ensure a default 'student' row exists on first login
+        if (!profile) {
+          const fallbackName = user.user_metadata?.name || user.email;
+          const { data: inserted } = await sb
+            .from("profiles")
+            .insert({ id: user.id, role: "student", name: fallbackName })
+            .select("role, name")
+            .maybeSingle();
+          profile = inserted || { role: "student", name: fallbackName };
         }
 
-        const customRaw = localStorage.getItem(CUSTOM_LESSONS_KEY);
-        if (customRaw) {
-          const bundle = JSON.parse(customRaw);
-          hasLocalCustomLessons = applyBundleData(bundle);
+        currentRole = profile.role === "instructor" ? "instructor" : "student";
+        const displayName = profile.name || user.email;
+
+        document.getElementById("authGate").classList.add("hidden");
+        document.getElementById("appShell").classList.remove("hidden");
+        document.getElementById("userIdentityText").textContent = `${displayName} • ${user.email}`;
+
+        const badge = document.getElementById("roleBadge");
+        const studioBtn = document.getElementById("studioNavBtn");
+        if (currentRole === "instructor") {
+          badge.textContent = "INSTRUCTOR";
+          badge.className = "text-[11px] px-2 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40";
+          studioBtn.classList.remove("hidden");
+        } else {
+          badge.textContent = "STUDENT";
+          badge.className = "text-[11px] px-2 py-0.5 rounded-full font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40";
+          studioBtn.classList.add("hidden");
         }
 
-        // Auto-load shared jfltc-lessons.json from GitHub Pages if browser has no local overrides yet
-        if (!hasLocalCustomLessons && window.location.protocol !== 'file:') {
-          try {
-            const resp = await fetch('./jfltc-lessons.json', { cache: 'no-store' });
-            if (resp.ok) {
-              const sharedData = await resp.json();
-              if (applyBundleData(sharedData)) {
-                document.getElementById('syncStatusText').textContent = 'Synced with shared jfltc-lessons.json';
+        // Load saved progress from localStorage per user
+        try {
+          const saved = localStorage.getItem(`jfltc_prog_${user.id}`);
+          if (saved) progress = JSON.parse(saved);
+        } catch (_) {}
+        updateStatsUI();
+
+        // Fetch shared curriculum row (id = 'main')
+        const { data: currRow } = await sb
+          .from("curriculum")
+          .select("data")
+          .eq("id", "main")
+          .maybeSingle();
+
+        if (currRow && currRow.data) {
+          curriculum = { ...structuredClone(defaultCurriculum), ...currRow.data };
+        }
+        applyCurriculumToUI();
+
+        // Subscribe to real-time updates when instructor publishes changes
+        realtimeChannel = sb
+          .channel("jfltc-curriculum")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "curriculum", filter: "id=eq.main" },
+            (payload) => {
+              if (payload.new && payload.new.data) {
+                curriculum = { ...structuredClone(defaultCurriculum), ...payload.new.data };
+                applyCurriculumToUI();
               }
             }
-          } catch (_) {
-            // Fallback to built-in defaults
-          }
-        }
-
-        const secRaw = localStorage.getItem(STUDIO_SECURITY_KEY);
-        if (secRaw) {
-          const sec = JSON.parse(secRaw);
-          studioSecurity.locked = Boolean(sec.locked);
-          studioSecurity.pin = sec.pin || '1945';
-          studioSecurity.unlocked = !studioSecurity.locked;
-        }
+          )
+          .subscribe();
       } catch (err) {
-        console.error('State load error:', err);
+        document.getElementById("authMessage").textContent = err.message || "Failed to load profile.";
       }
-
-      const keys = Object.keys(grammarLessons);
-      if (!keys.includes(currentBook)) currentBook = keys[0] || 'Book 1';
-      studioEditingBook = currentBook;
     }
 
-    function saveState() {
+    function applyCurriculumToUI() {
+      const keys = Object.keys(curriculum.lessons || {});
+      if (!keys.includes(currentBook)) currentBook = keys[0] || "Book 1";
+      renderBookSelector();
+      renderExplain();
+      renderExercises();
+      loadGameRound();
+      renderQuiz();
+      if (currentRole === "instructor") populateStudioFields();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("registerFields").classList.toggle("hidden", !isReg);
+      document.getElementById("authSubmitBtn").textContent = isReg ? "Create Account" : "Sign In";
+      document.getElementById("modeSignInBtn").className = `flex-1 py-2 text-sm font-semibold rounded-lg transition ${!isReg ? "bg-sky-600 text-white" : "text-slate-300 hover:bg-slate-800"}`;
+      document.getElementById("modeRegisterBtn").className = `flex-1 py-2 text-sm font-semibold rounded-lg transition ${isReg ? "bg-sky-600 text-white" : "text-slate-300 hover:bg-slate-800"}`;
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById("authMessage");
+      msg.textContent = "";
+      if (!sb) {
+        msg.textContent = "Supabase URL and anon key are not configured yet.";
+        return;
+      }
+
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          studentsData,
-          gameHighScore,
-          completedExercises: Array.from(completedExercises),
-          currentBook
-        }));
-        localStorage.setItem(CUSTOM_LESSONS_KEY, JSON.stringify({
-          lessons: grammarLessons,
-          exercises: exercisesData,
-          games: gameRounds,
-          quiz: questionBank
-        }));
-        localStorage.setItem(STUDIO_SECURITY_KEY, JSON.stringify({
-          locked: studioSecurity.locked,
-          pin: studioSecurity.pin
-        }));
+        if (authMode === "signin") {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          return;
+        }
+
+        const name = document.getElementById("authName").value.trim() || email;
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: { data: { name } }
+        });
+        if (error) throw error;
+
+        if (data.user && data.session) {
+          await sb.from("profiles").insert({ id: data.user.id, role: "student", name });
+        } else {
+          msg.textContent = "Account created! Check your email to confirm (or turn off Confirm Email in Supabase Auth).";
+        }
       } catch (err) {
-        console.error('Save error:', err);
+        msg.textContent = err.message || "Authentication failed.";
       }
     }
 
-    function setRole(role) {
-      currentRole = role;
-      document.getElementById('roleStudentBtn').classList.toggle('active', role === 'student');
-      document.getElementById('roleTeacherBtn').classList.toggle('active', role === 'teacher');
-      if (role === 'teacher') {
-        switchTab('teacher');
-      } else if (currentTab === 'teacher') {
-        switchTab('explain');
-      }
+    async function signOutUser() {
+      if (sb) await sb.auth.signOut();
     }
 
     function switchTab(tabId) {
-      currentTab = tabId;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      if (tabId === "studio" && currentRole !== "instructor") tabId = "explain";
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle("bg-sky-500/15", active && btn.dataset.tab !== "studio");
+        btn.classList.toggle("text-sky-300", active && btn.dataset.tab !== "studio");
+        btn.classList.toggle("border", active);
+        btn.classList.toggle("border-sky-400/40", active && btn.dataset.tab !== "studio");
       });
-      ['explain', 'exercise', 'game', 'quiz', 'teacher'].forEach(id => {
-        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabId);
+      ["explain", "exercise", "game", "quiz", "studio"].forEach((id) => {
+        document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabId);
       });
-      if (tabId === 'explain') renderLesson();
-      if (tabId === 'exercise') renderExercises();
-      if (tabId === 'game') loadGameRound();
-      if (tabId === 'quiz') renderQuiz();
-      if (tabId === 'teacher') renderTeacherMonitor();
+      if (tabId === "studio" && currentRole === "instructor") populateStudioFields();
     }
 
-    function initBookSelector() {
-      const sel = document.getElementById('bookSelector');
-      const keys = Object.keys(grammarLessons);
-      sel.innerHTML = keys.map(k => `<option value="${escapeAttr(k)}">${escapeHtml(k)}</option>`).join('');
+    function renderBookSelector() {
+      const sel = document.getElementById("bookSelector");
+      const keys = Object.keys(curriculum.lessons || {});
+      sel.innerHTML = keys.map((k) => `<option value="${escapeAttr(k)}">${escapeHtml(k)}</option>`).join("");
       sel.value = currentBook;
-      sel.onchange = () => {
-        currentBook = sel.value;
-        saveState();
-        renderLesson();
-        renderExercises();
-        renderQuiz();
-      };
     }
 
-    function renderLesson() {
-      const lesson = grammarLessons[currentBook];
+    function onBookChange() {
+      currentBook = document.getElementById("bookSelector").value;
+      renderExplain();
+      renderExercises();
+      renderQuiz();
+      if (currentRole === "instructor") populateStudioFields();
+    }
+
+    function renderExplain() {
+      const lesson = (curriculum.lessons || {})[currentBook];
       if (!lesson) return;
-      document.getElementById('lessonBadges').innerHTML =
-        `<span class="badge">${escapeHtml(currentBook)}</span>` +
-        `<span class="badge">${escapeHtml(lesson.level || 'ECL')}</span>` +
-        (lesson.signals || []).map(s => `<span class="badge">${escapeHtml(s)}</span>`).join('');
-      document.getElementById('lessonTitle').textContent = lesson.title || currentBook;
-      document.getElementById('mfupMeaning').textContent = lesson.meaning || '';
-      document.getElementById('mfupForm').textContent = lesson.form || '';
-      document.getElementById('mfupUse').textContent = lesson.use || '';
-      document.getElementById('mfupPhonology').textContent = lesson.phonology || '';
-
-      document.getElementById('lessonExamples').innerHTML = (lesson.examples || [])
-        .map(ex => `<li>${ex}</li>`).join('');
-
-      document.getElementById('lessonCCQs').innerHTML = (lesson.ccqs || [])
-        .map(c => `<li>${escapeHtml(c)}</li>`).join('');
+      document.getElementById("lessonBadges").innerHTML =
+        `<span class="px-2.5 py-0.5 rounded-full text-xs bg-sky-500/15 text-sky-300 border border-sky-400/30">${escapeHtml(currentBook)}</span>` +
+        `<span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">${escapeHtml(lesson.level || "ECL")}</span>`;
+      document.getElementById("lessonTitle").textContent = lesson.title || currentBook;
+      document.getElementById("mfupMeaning").textContent = lesson.meaning || "";
+      document.getElementById("mfupForm").textContent = lesson.form || "";
+      document.getElementById("mfupUse").textContent = lesson.use || "";
+      document.getElementById("mfupPhonology").textContent = lesson.phonology || "";
+      document.getElementById("lessonExamples").innerHTML = (lesson.examples || []).map((ex) => `<li>${ex}</li>`).join("");
+      document.getElementById("lessonCCQs").innerHTML = (lesson.ccqs || []).map((c) => `<li>${escapeHtml(c)}</li>`).join("");
     }
 
     function renderExercises() {
-      const container = document.getElementById('exercisesList');
-      const list = exercisesData.filter(e => !e.book || e.book === currentBook);
-      const items = list.length ? list : exercisesData;
-
-      container.innerHTML = items.map((ex, idx) => {
-        const key = `${currentBook}-${idx}`;
-        const done = completedExercises.has(key);
-        return `
-          <div class="mfup-item" style="margin-bottom:12px;">
-            <div><strong>Drill ${idx + 1} ${done ? '✓' : ''}</strong>${escapeHtml(ex.prompt)}</div>
-            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-              <input id="exInput-${idx}" placeholder="Type answer..." />
-              <button class="primary" onclick="checkExercise(${idx}, '${escapeAttr(ex.answer)}', '${escapeAttr(key)}')">Check</button>
-              <button onclick="showToast('${escapeAttr(ex.hint || 'No hint')}')">Hint</button>
-            </div>
-            <div id="exFeedback-${idx}" style="margin-top:6px; font-size:0.88rem;"></div>
+      const list = (curriculum.exercises || []).filter((e) => !e.book || e.book === currentBook);
+      const items = list.length ? list : (curriculum.exercises || []);
+      document.getElementById("exercisesList").innerHTML = items.map((ex, i) => `
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="text-sm font-medium">${i + 1}. ${escapeHtml(ex.prompt)}</div>
+          <div class="flex flex-wrap gap-2">
+            <input id="exAns-${i}" type="text" placeholder="Type answer..." class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-sm" />
+            <button type="button" onclick="checkExercise(${i}, '${escapeAttr(ex.answer)}')" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-semibold">Check</button>
           </div>
-        `;
-      }).join('');
+          <div id="exFb-${i}" class="text-xs"></div>
+        </div>
+      `).join("");
     }
 
-    function checkExercise(idx, expected, key) {
-      const input = document.getElementById(`exInput-${idx}`);
-      const fb = document.getElementById(`exFeedback-${idx}`);
-      const ok = input.value.trim().toLowerCase() === expected.trim().toLowerCase();
-      if (ok) {
-        completedExercises.add(key);
-        saveState();
-        updateSidebarStats();
-        fb.innerHTML = '<span style="color:var(--accent-2);">Correct!</span>';
+    function checkExercise(i, expected) {
+      const val = document.getElementById(`exAns-${i}`).value.trim().toLowerCase();
+      const fb = document.getElementById(`exFb-${i}`);
+      if (val === expected.trim().toLowerCase()) {
+        fb.innerHTML = '<span class="text-emerald-400 font-semibold">Correct!</span>';
+        progress.drillsDone += 1;
+        saveProgressLocal();
       } else {
-        fb.innerHTML = `<span style="color:var(--warn);">Try again. Expected: <strong>${escapeHtml(expected)}</strong></span>`;
+        fb.innerHTML = `<span class="text-amber-300">Expected: ${escapeHtml(expected)}</span>`;
       }
     }
 
     function loadGameRound() {
-      if (!gameRounds.length) return;
-      const round = gameRounds[gameIndex % gameRounds.length];
-      selectedTrayWords = [];
-      document.getElementById('gameMeta').innerHTML =
-        `<span class="badge">Round ${(gameIndex % gameRounds.length) + 1} / ${gameRounds.length}</span>` +
-        `<span class="badge">${escapeHtml(round.topic || 'Scramble')}</span>`;
-      document.getElementById('gameHint').textContent = round.hint || '';
-      document.getElementById('gameFeedback').textContent = '';
-
-      const shuffled = [...(round.words || [])].sort(() => Math.random() - 0.5);
-      const pool = document.getElementById('wordPool');
-      pool.innerHTML = '';
-      shuffled.forEach(w => {
-        const btn = document.createElement('button');
+      const rounds = curriculum.games || [];
+      if (!rounds.length) return;
+      const round = rounds[gameIndex % rounds.length];
+      selectedTray = [];
+      document.getElementById("gameMeta").innerHTML = `<span class="px-2.5 py-0.5 rounded-full text-xs bg-sky-500/15 text-sky-300">Round ${(gameIndex % rounds.length) + 1}/${rounds.length}</span>`;
+      document.getElementById("gameHint").textContent = round.hint || "";
+      document.getElementById("gameFeedback").textContent = "";
+      const pool = document.getElementById("wordPool");
+      pool.innerHTML = "";
+      [...(round.words || [])].sort(() => Math.random() - 0.5).forEach((w) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
         btn.textContent = w;
+        btn.className = "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm";
         btn.onclick = () => {
           btn.disabled = true;
-          selectedTrayWords.push({ word: w, btn });
+          btn.classList.add("opacity-40");
+          selectedTray.push({ word: w, btn });
           renderTray();
         };
         pool.appendChild(btn);
@@ -858,14 +575,17 @@
     }
 
     function renderTray() {
-      const tray = document.getElementById('answerTray');
-      tray.innerHTML = '';
-      selectedTrayWords.forEach((item, i) => {
-        const btn = document.createElement('button');
+      const tray = document.getElementById("answerTray");
+      tray.innerHTML = "";
+      selectedTray.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
         btn.textContent = item.word;
+        btn.className = "px-3 py-1.5 rounded-lg bg-sky-600 text-sm font-medium";
         btn.onclick = () => {
           item.btn.disabled = false;
-          selectedTrayWords.splice(i, 1);
+          item.btn.classList.remove("opacity-40");
+          selectedTray.splice(idx, 1);
           renderTray();
         };
         tray.appendChild(btn);
@@ -873,402 +593,156 @@
     }
 
     function checkGameAnswer() {
-      const round = gameRounds[gameIndex % gameRounds.length];
-      const target = (round.words || []).join(' ');
-      const attempt = selectedTrayWords.map(x => x.word).join(' ');
-      const fb = document.getElementById('gameFeedback');
+      const rounds = curriculum.games || [];
+      const round = rounds[gameIndex % rounds.length];
+      const target = (round.words || []).join(" ");
+      const attempt = selectedTray.map((x) => x.word).join(" ");
+      const fb = document.getElementById("gameFeedback");
       if (attempt === target) {
-        gameHighScore += 10;
-        saveState();
-        updateSidebarStats();
-        fb.innerHTML = '<span style="color:var(--accent-2);">Exact match! +10 pts</span>';
+        fb.className = "text-sm font-semibold text-emerald-400";
+        fb.textContent = "Exact match! +10 pts";
+        progress.bestScore = Math.max(progress.bestScore, progress.bestScore + 10);
+        saveProgressLocal();
       } else {
-        fb.innerHTML = `<span style="color:var(--warn);">Not quite. Target: ${escapeHtml(target)}</span>`;
+        fb.className = "text-sm font-semibold text-amber-300";
+        fb.textContent = `Target: ${target}`;
       }
     }
 
     function nextGameRound() {
-      gameIndex = (gameIndex + 1) % Math.max(1, gameRounds.length);
+      gameIndex = (gameIndex + 1) % Math.max(1, (curriculum.games || []).length);
       loadGameRound();
     }
 
     function renderQuiz() {
       quizSelections = {};
-      document.getElementById('quizResult').textContent = '';
-      const container = document.getElementById('quizContainer');
-      const items = questionBank.filter(q => !q.book || q.book === currentBook);
-      const list = items.length ? items : questionBank;
-
-      container.innerHTML = list.map((q, qi) => `
-        <div class="mfup-item" style="margin-bottom:12px;">
-          <strong>Q${qi + 1} (${escapeHtml(q.topic || q.book || 'Quiz')})</strong>
-          <div style="margin:6px 0 10px;">${escapeHtml(q.text)}</div>
+      document.getElementById("quizResult").textContent = "";
+      const list = (curriculum.quiz || []).filter((q) => !q.book || q.book === currentBook);
+      const items = list.length ? list : (curriculum.quiz || []);
+      document.getElementById("quizContainer").innerHTML = items.map((q, qi) => `
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="text-sm font-semibold">Q${qi + 1}. ${escapeHtml(q.text)}</div>
           ${(q.options || []).map((opt, oi) => `
-            <button class="quiz-option" id="q-${qi}-opt-${oi}" onclick="selectQuizOpt(${qi}, ${oi})">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}</button>
-          `).join('')}
+            <button type="button" id="qz-${qi}-${oi}" onclick="pickQuiz(${qi},${oi})" class="w-full text-left px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 hover:border-sky-400 text-sm">
+              ${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}
+            </button>
+          `).join("")}
         </div>
-      `).join('');
+      `).join("");
     }
 
-    function selectQuizOpt(qi, oi) {
+    function pickQuiz(qi, oi) {
       quizSelections[qi] = oi;
-      const q = questionBank[qi];
+      const list = (curriculum.quiz || []).filter((q) => !q.book || q.book === currentBook);
+      const items = list.length ? list : (curriculum.quiz || []);
+      const q = items[qi];
       if (!q) return;
       (q.options || []).forEach((_, idx) => {
-        const el = document.getElementById(`q-${qi}-opt-${idx}`);
-        if (el) el.classList.toggle('selected', idx === oi);
+        const el = document.getElementById(`qz-${qi}-${idx}`);
+        if (el) el.classList.toggle("border-sky-400", idx === oi);
       });
     }
 
     function submitQuiz() {
-      const items = questionBank.filter(q => !q.book || q.book === currentBook);
-      const list = items.length ? items : questionBank;
-      let correct = 0;
-      list.forEach((q, qi) => {
-        if (quizSelections[qi] === Number(q.correct)) correct++;
-      });
-      const pct = list.length ? Math.round((correct / list.length) * 100) : 0;
-      document.getElementById('quizResult').textContent = `Score: ${correct} / ${list.length} (${pct}%)`;
-      studentsData.unshift({
-        name: 'Current Student',
-        session: currentBook,
-        score: `${pct}%`,
-        status: 'Submitted'
-      });
-      saveState();
+      const list = (curriculum.quiz || []).filter((q) => !q.book || q.book === currentBook);
+      const items = list.length ? list : (curriculum.quiz || []);
+      let score = 0;
+      items.forEach((q, qi) => { if (quizSelections[qi] === Number(q.correct)) score++; });
+      const pct = items.length ? Math.round((score / items.length) * 100) : 0;
+      document.getElementById("quizResult").textContent = `Score: ${score}/${items.length} (${pct}%)`;
+      progress.bestScore = Math.max(progress.bestScore, pct);
+      saveProgressLocal();
     }
 
-    function updateSidebarStats() {
-      document.getElementById('completedCount').textContent = completedExercises.size;
-      document.getElementById('gameHighScore').textContent = gameHighScore;
-    }
-
-    // Teacher Monitor & Studio
-    function renderTeacherMonitor() {
-      document.getElementById('rosterBody').innerHTML = studentsData.map(s => `
-        <tr>
-          <td>${escapeHtml(s.name)}</td>
-          <td>${escapeHtml(s.session)}</td>
-          <td>${escapeHtml(s.score)}</td>
-          <td>${escapeHtml(s.status)}</td>
-        </tr>
-      `).join('');
-
-      updateStudioLockUI();
-      populateStudioBookSelect();
-      loadStudioBook(studioEditingBook);
-    }
-
-    function updateStudioLockUI() {
-      const ws = document.getElementById('studioWorkspace');
-      ws.classList.toggle('hidden', studioSecurity.locked && !studioSecurity.unlocked);
-    }
-
-    function unlockStudio() {
-      const pin = document.getElementById('studioPinInput').value.trim();
-      if (pin === studioSecurity.pin) {
-        studioSecurity.unlocked = true;
-        updateStudioLockUI();
-        showToast('Lesson Studio unlocked.');
-      } else {
-        showToast('Incorrect PIN.');
+    function saveProgressLocal() {
+      if (currentUser) {
+        localStorage.setItem(`jfltc_prog_${currentUser.id}`, JSON.stringify(progress));
       }
+      updateStatsUI();
     }
 
-    function togglePinLock() {
-      studioSecurity.locked = !studioSecurity.locked;
-      studioSecurity.unlocked = !studioSecurity.locked;
-      saveState();
-      updateStudioLockUI();
-      showToast(studioSecurity.locked ? 'PIN Lock enabled.' : 'PIN Lock disabled.');
+    function updateStatsUI() {
+      document.getElementById("drillsDoneVal").textContent = progress.drillsDone;
+      document.getElementById("bestScoreVal").textContent = progress.bestScore;
     }
 
-    function populateStudioBookSelect() {
-      const sel = document.getElementById('studioBookSelect');
-      const keys = Object.keys(grammarLessons);
-      if (!keys.includes(studioEditingBook)) studioEditingBook = keys[0] || 'Book 1';
-      sel.innerHTML = keys.map(k => `<option value="${escapeAttr(k)}">${escapeHtml(k)}</option>`).join('');
-      sel.value = studioEditingBook;
+    function populateStudioFields() {
+      const lesson = (curriculum.lessons || {})[currentBook] || {};
+      document.getElementById("studioBookKey").value = currentBook;
+      document.getElementById("studioLevel").value = lesson.level || "ECL";
+      document.getElementById("studioTitle").value = lesson.title || "";
+      document.getElementById("studioMeaning").value = lesson.meaning || "";
+      document.getElementById("studioForm").value = lesson.form || "";
+      document.getElementById("studioUse").value = lesson.use || "";
+      document.getElementById("studioPhonology").value = lesson.phonology || "";
+      document.getElementById("studioExamples").value = (lesson.examples || []).join("\n");
+      document.getElementById("studioCCQs").value = (lesson.ccqs || []).join("\n");
+      document.getElementById("studioExercisesJson").value = JSON.stringify(curriculum.exercises || [], null, 2);
+      document.getElementById("studioGamesJson").value = JSON.stringify(curriculum.games || [], null, 2);
+      document.getElementById("studioQuizJson").value = JSON.stringify(curriculum.quiz || [], null, 2);
     }
 
-    function switchStudioTab(tab) {
-      studioActiveTab = tab;
-      ['explain', 'exercises', 'games', 'quiz'].forEach(t => {
-        document.getElementById(`studioTab${capitalize(t)}`).classList.toggle('active', t === tab);
-        document.getElementById(`studioPanel${capitalize(t)}`).classList.toggle('hidden', t !== tab);
-      });
-      if (tab === 'exercises') renderStudioExercises();
-      if (tab === 'games') renderStudioGames();
-      if (tab === 'quiz') renderStudioQuiz();
-    }
-
-    function loadStudioBook(key) {
-      studioEditingBook = key;
-      const lesson = grammarLessons[key] || {};
-      document.getElementById('editBookKey').value = key;
-      document.getElementById('editBookLevel').value = lesson.level || '';
-      document.getElementById('editBookTitle').value = lesson.title || '';
-      document.getElementById('editBookSignals').value = (lesson.signals || []).join(', ');
-      document.getElementById('editMeaning').value = lesson.meaning || '';
-      document.getElementById('editForm').value = lesson.form || '';
-      document.getElementById('editUse').value = lesson.use || '';
-      document.getElementById('editPhonology').value = lesson.phonology || '';
-      document.getElementById('editExamples').value = (lesson.examples || []).join('\n');
-      document.getElementById('editCCQs').value = (lesson.ccqs || []).join('\n');
-      renderStudioExercises();
-      renderStudioGames();
-      renderStudioQuiz();
-    }
-
-    function saveGrammarStudio() {
-      const oldKey = studioEditingBook;
-      const newKey = document.getElementById('editBookKey').value.trim() || oldKey;
-      const updated = {
-        level: document.getElementById('editBookLevel').value.trim() || 'ECL',
-        title: document.getElementById('editBookTitle').value.trim() || newKey,
-        signals: document.getElementById('editBookSignals').value.split(',').map(s => s.trim()).filter(Boolean),
-        meaning: document.getElementById('editMeaning').value.trim(),
-        form: document.getElementById('editForm').value.trim(),
-        use: document.getElementById('editUse').value.trim(),
-        phonology: document.getElementById('editPhonology').value.trim(),
-        examples: document.getElementById('editExamples').value.split('\n').map(s => s.trim()).filter(Boolean),
-        ccqs: document.getElementById('editCCQs').value.split('\n').map(s => s.trim()).filter(Boolean)
-      };
-
-      if (oldKey !== newKey) delete grammarLessons[oldKey];
-      grammarLessons[newKey] = updated;
-      studioEditingBook = newKey;
-      currentBook = newKey;
-
-      saveState();
-      initBookSelector();
-      populateStudioBookSelect();
-      renderLesson();
-      showToast(`Saved ${newKey}.`);
-    }
-
-    function createNewBook() {
-      const nextNum = Object.keys(grammarLessons).length + 1;
+    function addNewBookInStudio() {
+      const nextNum = Object.keys(curriculum.lessons || {}).length + 1;
       const key = `Book ${nextNum}`;
-      grammarLessons[key] = {
-        level: 'ECL B1',
-        title: `${key} — Custom Lesson`,
+      curriculum.lessons[key] = {
+        level: "ECL",
+        title: `${key} — New Lesson`,
         signals: [],
-        meaning: '',
-        form: '',
-        use: '',
-        phonology: '',
+        meaning: "",
+        form: "",
+        use: "",
+        phonology: "",
         examples: [],
         ccqs: []
       };
-      studioEditingBook = key;
       currentBook = key;
-      saveState();
-      initBookSelector();
-      renderTeacherMonitor();
-      showToast(`Created ${key}.`);
+      renderBookSelector();
+      populateStudioFields();
     }
 
-    function duplicateCurrentBook() {
-      const src = grammarLessons[studioEditingBook];
-      if (!src) return;
-      const key = `${studioEditingBook} (Copy)`;
-      grammarLessons[key] = structuredClone(src);
-      studioEditingBook = key;
-      saveState();
-      initBookSelector();
-      renderTeacherMonitor();
-      showToast(`Duplicated into ${key}.`);
-    }
-
-    function deleteCurrentBook() {
-      const keys = Object.keys(grammarLessons);
-      if (keys.length <= 1) {
-        showToast('At least one book must remain.');
+    async function publishAllToSupabase() {
+      const status = document.getElementById("studioStatus");
+      if (currentRole !== "instructor" || !currentUser || !sb) {
+        status.textContent = "Instructor permissions required.";
         return;
       }
-      delete grammarLessons[studioEditingBook];
-      studioEditingBook = Object.keys(grammarLessons)[0];
-      currentBook = studioEditingBook;
-      saveState();
-      initBookSelector();
-      renderTeacherMonitor();
-      showToast('Book deleted.');
+      try {
+        const key = document.getElementById("studioBookKey").value.trim() || "Book 1";
+        curriculum.lessons[key] = {
+          level: document.getElementById("studioLevel").value.trim() || "ECL",
+          title: document.getElementById("studioTitle").value.trim() || key,
+          signals: [],
+          meaning: document.getElementById("studioMeaning").value.trim(),
+          form: document.getElementById("studioForm").value.trim(),
+          use: document.getElementById("studioUse").value.trim(),
+          phonology: document.getElementById("studioPhonology").value.trim(),
+          examples: document.getElementById("studioExamples").value.split("\n").map((s) => s.trim()).filter(Boolean),
+          ccqs: document.getElementById("studioCCQs").value.split("\n").map((s) => s.trim()).filter(Boolean)
+        };
+        curriculum.exercises = JSON.parse(document.getElementById("studioExercisesJson").value);
+        curriculum.games = JSON.parse(document.getElementById("studioGamesJson").value);
+        curriculum.quiz = JSON.parse(document.getElementById("studioQuizJson").value);
+        currentBook = key;
+
+        const { error } = await sb
+          .from("curriculum")
+          .upsert({ id: "main", data: curriculum, updated_at: new Date().toISOString() });
+
+        if (error) throw error;
+        status.textContent = "Published to Supabase! All students receive this update automatically.";
+        applyCurriculumToUI();
+      } catch (err) {
+        status.textContent = `Publish failed: ${err.message}`;
+      }
     }
 
-    function renderStudioExercises() {
-      const el = document.getElementById('studioExercisesList');
-      el.innerHTML = exercisesData.map((ex, i) => `
-        <div class="mfup-item" style="margin-bottom:10px;">
-          <div class="form-grid">
-            <label>Book<input value="${escapeAttr(ex.book || '')}" onchange="exercisesData[${i}].book=this.value;saveState();" /></label>
-            <label>Prompt<input value="${escapeAttr(ex.prompt || '')}" onchange="exercisesData[${i}].prompt=this.value;saveState();" /></label>
-            <label>Answer<input value="${escapeAttr(ex.answer || '')}" onchange="exercisesData[${i}].answer=this.value;saveState();" /></label>
-            <label>Hint<input value="${escapeAttr(ex.hint || '')}" onchange="exercisesData[${i}].hint=this.value;saveState();" /></label>
-          </div>
-          <button class="danger" onclick="exercisesData.splice(${i},1);saveState();renderStudioExercises();">Remove</button>
-        </div>
-      `).join('');
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
-    function addStudioExercise() {
-      exercisesData.push({ book: studioEditingBook, prompt: '', answer: '', hint: '' });
-      saveState();
-      renderStudioExercises();
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, "&#39;");
     }
-
-    function renderStudioGames() {
-      const el = document.getElementById('studioGamesList');
-      el.innerHTML = gameRounds.map((g, i) => `
-        <div class="mfup-item" style="margin-bottom:10px;">
-          <div class="form-grid">
-            <label>Topic<input value="${escapeAttr(g.topic || '')}" onchange="gameRounds[${i}].topic=this.value;saveState();" /></label>
-            <label>Sentence (space-separated)<input value="${escapeAttr((g.words || []).join(' '))}" onchange="gameRounds[${i}].words=this.value.trim().split(/\\s+/).filter(Boolean);saveState();" /></label>
-            <label>Hint<input value="${escapeAttr(g.hint || '')}" onchange="gameRounds[${i}].hint=this.value;saveState();" /></label>
-          </div>
-          <button class="danger" onclick="gameRounds.splice(${i},1);saveState();renderStudioGames();">Remove</button>
-        </div>
-      `).join('');
-    }
-
-    function addStudioGame() {
-      gameRounds.push({ topic: studioEditingBook, words: ['New', 'sentence', 'here.'], hint: '' });
-      saveState();
-      renderStudioGames();
-    }
-
-    function renderStudioQuiz() {
-      const el = document.getElementById('studioQuizList');
-      el.innerHTML = questionBank.map((q, i) => `
-        <div class="mfup-item" style="margin-bottom:10px;">
-          <div class="form-grid">
-            <label>Book<input value="${escapeAttr(q.book || '')}" onchange="questionBank[${i}].book=this.value;saveState();" /></label>
-            <label>Topic<input value="${escapeAttr(q.topic || '')}" onchange="questionBank[${i}].topic=this.value;saveState();" /></label>
-            <label>Question<input value="${escapeAttr(q.text || '')}" onchange="questionBank[${i}].text=this.value;saveState();" /></label>
-            <label>Correct Index (0-3)<input type="number" min="0" max="3" value="${Number(q.correct) || 0}" onchange="questionBank[${i}].correct=Number(this.value);saveState();" /></label>
-          </div>
-          <label style="display:block; color:var(--muted); font-size:0.85rem; margin-bottom:8px;">
-            Options (comma-separated)
-            <input style="width:100%; margin-top:4px;" value="${escapeAttr((q.options || []).join(', '))}" onchange="questionBank[${i}].options=this.value.split(',').map(s=>s.trim()).filter(Boolean);saveState();" />
-          </label>
-          <button class="danger" onclick="questionBank.splice(${i},1);saveState();renderStudioQuiz();">Remove</button>
-        </div>
-      `).join('');
-    }
-
-    function addStudioQuizItem() {
-      questionBank.push({
-        book: studioEditingBook,
-        topic: 'Grammar',
-        text: '',
-        options: ['Option A', 'Option B', 'Option C', 'Option D'],
-        correct: 0,
-        explain: ''
-      });
-      saveState();
-      renderStudioQuiz();
-    }
-
-    function exportLessonsJSON() {
-      const payload = {
-        lessons: grammarLessons,
-        exercises: exercisesData,
-        games: gameRounds,
-        quiz: questionBank
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'jfltc-lessons.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Exported jfltc-lessons.json');
-    }
-
-    function handleImportJSON(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!applyBundleData(parsed)) {
-            showToast('JSON missing lessons/exercises/games/quiz.');
-            return;
-          }
-          saveState();
-          initBookSelector();
-          renderLesson();
-          renderExercises();
-          renderQuiz();
-          renderTeacherMonitor();
-          showToast('Imported jfltc-lessons.json');
-        } catch (_) {
-          showToast('Invalid JSON file.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function exportGradebookCSV() {
-      const rows = [['Name', 'Session', 'Score', 'Status']];
-      studentsData.forEach(s => rows.push([s.name, s.session, s.score, s.status]));
-      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'jfltc_gradebook.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Exported jfltc_gradebook.csv');
-    }
-
-    function resetDefaults() {
-      localStorage.removeItem(CUSTOM_LESSONS_KEY);
-      grammarLessons = structuredClone(defaultGrammarLessons);
-      exercisesData = structuredClone(defaultExercises);
-      gameRounds = structuredClone(defaultGameRounds);
-      questionBank = structuredClone(defaultQuiz);
-      currentBook = 'Book 1';
-      studioEditingBook = 'Book 1';
-      saveState();
-      initBookSelector();
-      renderLesson();
-      renderExercises();
-      renderQuiz();
-      renderTeacherMonitor();
-      showToast('Reset to default lessons.');
-    }
-
-    function capitalize(s) {
-      return s.charAt(0).toUpperCase() + s.slice(1);
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, '&#39;');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      loadState().then(() => {
-        initBookSelector();
-        renderLesson();
-        renderExercises();
-        loadGameRound();
-        renderQuiz();
-        updateSidebarStats();
-        switchTab('explain');
-      });
-    });
   </script>
 </body>
 </html>
