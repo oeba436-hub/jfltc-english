@@ -3,1352 +3,1271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JFLTC English | Books 1–30 Grammar Platform</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Tone.js for crisp synthesized game/quiz sound effects -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            navy: {
-              900: '#0f172a',
-              800: '#1d3557',
-              700: '#1e3a8a',
-            },
-            gold: {
-              400: '#facc15',
-              500: '#eab308',
-              600: '#d4af37',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>JFLTC — English Command & Learning Platform</title>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-fade-in { animation: fadeIn 0.25s ease-out; }
-    @keyframes pulseCorrect { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
-    .animate-pop { animation: pulseCorrect 0.25s ease-out; }
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: #0f172a;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      background: #334155;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      font-weight: 600;
+    }
+
+    button.success {
+      background: #15803d;
+      border-color: #22c55e;
+      font-weight: 600;
+    }
+
+    button.danger {
+      background: #991b1b;
+      border-color: #ef4444;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .role-pill button {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--muted);
+    }
+
+    .role-pill button.active {
+      background: var(--accent);
+      color: #061220;
+      font-weight: 700;
+    }
+
+    .layout {
+      max-width: 1200px;
+      margin: 22px auto;
+      padding: 0 18px 48px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    aside.sidebar {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      height: fit-content;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .stats-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .stat .val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    main.content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-right: 6px;
+    }
+
+    .mfup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .mfup-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .mfup-item strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .word-pool, .answer-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      margin-bottom: 12px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 8px;
+    }
+
+    .quiz-option.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 8px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .studio-tabs button.active {
+      background: var(--accent);
+      color: #061220;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
-  <!-- TOP NAVIGATION BAR -->
-  <header class="bg-[#1d3557] text-white shadow-lg sticky top-0 z-40 border-b-2 border-[#eab308]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3 overflow-hidden">
-      <!-- Brand + Mobile Sidebar Toggle -->
-      <div class="flex items-center gap-2.5 shrink-0 min-w-0">
-        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#1e3a8a] transition shrink-0" aria-label="Toggle Menu">
-          <i class="fa-solid fa-bars text-lg"></i>
-        </button>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <div class="w-11 h-11 rounded-full overflow-hidden bg-white border-2 border-[#eab308] ring-2 ring-[#1d3557] shadow-md flex items-center justify-center shrink-0">
-            <img
-              id="jfltcLogoImg"
-              src="461329982_495570356633675_8778554346420172029_n.jpg"
-              alt="JFLTC Emblem"
-              class="w-full h-full object-cover"
-              onerror="this.classList.add('hidden'); document.getElementById('jfltcLogoFallback').classList.remove('hidden');"
-            />
-            <svg id="jfltcLogoFallback" class="hidden w-8 h-8 text-[#1d3557]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-              <path d="M12 6L18 9.5L12 13L6 9.5L12 6Z" fill="#eab308" />
-              <path d="M8 12.5V16.5C8 17.6 9.8 18.5 12 18.5C14.2 18.5 16 17.6 16 16.5V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-          </div>
-          <span class="font-extrabold tracking-wide text-lg text-white whitespace-nowrap leading-none shrink-0">JFLTC</span>
-        </div>
+<body>
+  <header>
+    <div class="brand">
+      <img
+        id="jfltcLogoImg"
+        src="461329982_495570356633675_8778554346420172029_n.jpg"
+        alt="JFLTC Emblem"
+        onerror="this.style.display='none'"
+      />
+      <div>
+        <h1>JFLTC English Command Platform</h1>
+        <p id="syncStatusText">Books, drills, scramble arena, quiz &amp; Instructor Lesson Studio</p>
       </div>
+    </div>
 
-      <!-- Controls: Cohort Selector & Role Switcher -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <div class="flex items-center bg-[#1e3a8a] px-2.5 py-1 rounded-lg border border-white/20 shrink-0">
-          <i class="fa-solid fa-users text-[#eab308] text-xs mr-1.5"></i>
-          <select id="cohortSelect" aria-label="Select Cohort" class="bg-transparent text-white text-xs font-bold focus:outline-none cursor-pointer">
-            <option value="Session 1" class="text-slate-900">Session 1</option>
-            <option value="Session 2" class="text-slate-900">Session 2</option>
-            <option value="Session 3" class="text-slate-900">Session 3</option>
-            <option value="All" class="text-slate-900">All Sessions</option>
-          </select>
-        </div>
-
-        <!-- Role Switcher (Student / Teacher) -->
-        <div class="flex items-center bg-[#1e3a8a] p-1 rounded-lg border border-white/20 shrink-0">
-          <button id="roleStudentBtn" onclick="setRole('student')" class="px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-[#eab308] text-slate-950 shadow whitespace-nowrap">
-            <i class="fa-solid fa-user-graduate"></i>
-            <span class="hidden sm:inline">Student</span>
-          </button>
-          <button id="roleTeacherBtn" onclick="setRole('teacher')" class="px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white whitespace-nowrap">
-            <i class="fa-solid fa-chalkboard-user"></i>
-            <span class="hidden sm:inline">Teacher</span>
-          </button>
-        </div>
+    <div class="controls">
+      <select id="bookSelector" aria-label="Select Book"></select>
+      <div class="role-pill" role="group" aria-label="Role switcher">
+        <button id="roleStudentBtn" class="active" onclick="setRole('student')">Student</button>
+        <button id="roleTeacherBtn" onclick="setRole('teacher')">Teacher</button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN SHELL -->
-  <div class="max-w-7xl w-full mx-auto flex-1 flex relative">
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-tab="explain" onclick="switchTab('explain')">1. Grammar Explain (MFUP)</button>
+      <button class="nav-btn" data-tab="exercise" onclick="switchTab('exercise')">2. Guided Exercises</button>
+      <button class="nav-btn" data-tab="game" onclick="switchTab('game')">3. Sentence Scramble</button>
+      <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">4. Timed Quiz</button>
+      <button class="nav-btn" id="teacherNavBtn" data-tab="teacher" onclick="switchTab('teacher')">5. Teacher Monitor &amp; Studio</button>
 
-    <!-- SIDEBAR NAVIGATION -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col pt-16 lg:pt-0 shadow-xl lg:shadow-none">
-      <div class="p-4 border-b border-slate-100">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Active Profile</div>
-        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-          <div id="profileAvatar" class="w-9 h-9 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center">CDT</div>
-          <div class="min-w-0">
-            <div id="profileName" class="text-sm font-bold text-slate-900 truncate">Cadet B. Bat-Erdene</div>
-            <div id="profileSub" class="text-xs text-emerald-600 font-semibold">Student &bull; Session 1</div>
-          </div>
+      <div class="stats-box">
+        <div class="stat">
+          <div class="label">Drills Done</div>
+          <div class="val" id="completedCount">0</div>
         </div>
-      </div>
-
-      <!-- Nav Links -->
-      <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-2 pb-1">Learning Modules</div>
-
-        <button onclick="switchTab('explain')" data-tab="explain" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-100 text-slate-600"><i class="fa-solid fa-book-open"></i></span>
-          <div>
-            <div>Grammar Explain</div>
-            <div class="text-[11px] font-normal text-slate-400">MFUP &amp; CCQs</div>
-          </div>
-        </button>
-
-        <button onclick="switchTab('exercise')" data-tab="exercise" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-100 text-slate-600"><i class="fa-solid fa-pen-to-square"></i></span>
-          <div>
-            <div>Exercise</div>
-            <div class="text-[11px] font-normal text-slate-400">Guided Practice</div>
-          </div>
-        </button>
-
-        <button onclick="switchTab('game')" data-tab="game" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-100 text-slate-600"><i class="fa-solid fa-gamepad"></i></span>
-          <div>
-            <div>Game Arena</div>
-            <div class="text-[11px] font-normal text-slate-400">Sentence Scramble</div>
-          </div>
-        </button>
-
-        <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-100 text-slate-600"><i class="fa-solid fa-stopwatch"></i></span>
-          <div>
-            <div>Timed Quiz</div>
-            <div class="text-[11px] font-normal text-slate-400">Formal Assessment</div>
-          </div>
-        </button>
-
-        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">Instructor Control</div>
-
-        <button onclick="switchTab('teacher')" data-tab="teacher" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-100 text-slate-600"><i class="fa-solid fa-chart-line"></i></span>
-          <div>
-            <div>Teacher Monitor</div>
-            <div class="text-[11px] font-normal text-slate-400">Grades &amp; Bank</div>
-          </div>
-        </button>
-      </nav>
-
-      <!-- Footer Info -->
-      <div class="p-4 border-t border-slate-100 text-xs text-slate-500">
-        <div class="flex items-center justify-between mb-1">
-          <span class="font-semibold text-slate-700">Student Progress</span>
-          <span id="sidebarScoreBadge" class="font-bold text-emerald-600">0 pts</span>
-        </div>
-        <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-          <div id="sidebarProgressBar" class="bg-emerald-500 h-1.5 rounded-full transition-all" style="width: 35%;"></div>
-        </div>
-        <div class="mt-2 text-[11px] text-slate-400 flex items-center justify-between">
-          <span>Offline-ready demo</span>
-          <button onclick="toggleSound()" id="soundToggleBtn" class="text-slate-600 hover:text-slate-900 font-semibold">
-            <i class="fa-solid fa-volume-high"></i> SFX On
-          </button>
+        <div class="stat">
+          <div class="label">High Score</div>
+          <div class="val" id="gameHighScore">0</div>
         </div>
       </div>
     </aside>
 
-    <!-- Mobile Backdrop -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden"></div>
-
-    <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
-      <!-- Dynamic Notification Toast -->
-      <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm animate-fade-in">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
-        <div id="toastMsg" class="text-sm font-medium">Action completed.</div>
-      </div>
-
+    <main class="content">
       <!-- SECTION 1: GRAMMAR EXPLAIN -->
-      <section id="tab-explain" class="tab-section space-y-6 animate-fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Grammar Explain</h1>
-            <p class="text-sm text-slate-500">Structured around <span class="font-semibold text-slate-700">Meaning, Form, Use &amp; Phonology</span> with military-context examples.</p>
-          </div>
-          <!-- Book Selector Dropdown -->
-          <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm">
-            <i class="fa-solid fa-layer-group text-emerald-600"></i>
-            <label for="bookSelector" class="text-xs font-bold uppercase text-slate-400">JFLTC Book:</label>
-            <select id="bookSelector" class="text-sm font-bold text-slate-800 bg-transparent focus:outline-none cursor-pointer"></select>
-          </div>
+      <section id="tab-explain" class="card">
+        <div id="lessonBadges"></div>
+        <h2 id="lessonTitle">Loading lesson...</h2>
+        <div class="mfup-grid">
+          <div class="mfup-item"><strong>Meaning</strong><div id="mfupMeaning"></div></div>
+          <div class="mfup-item"><strong>Form</strong><div id="mfupForm"></div></div>
+          <div class="mfup-item"><strong>Use</strong><div id="mfupUse"></div></div>
+          <div class="mfup-item"><strong>Phonology</strong><div id="mfupPhonology"></div></div>
         </div>
-
-        <!-- Book Lesson Content Container -->
-        <div id="grammarLessonContainer" class="space-y-6"></div>
+        <h3>Examples</h3>
+        <ul id="lessonExamples"></ul>
+        <h3>Concept Checking Questions (CCQs)</h3>
+        <ul id="lessonCCQs"></ul>
       </section>
 
-      <!-- SECTION 2: EXERCISE (GUIDED PRACTICE) -->
-      <section id="tab-exercise" class="tab-section hidden space-y-6 animate-fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Guided Exercise</h1>
-            <p class="text-sm text-slate-500">Low-stakes practice with hints, instant feedback, and unlimited retries.</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-              Completed: <span id="exerciseCompletedCount">0</span> / <span id="exerciseTotalCount">6</span>
-            </span>
-            <button onclick="resetExercises()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold shadow-sm">
-              <i class="fa-solid fa-rotate-right mr-1"></i> Reset Drills
-            </button>
-          </div>
-        </div>
-
-        <div id="exerciseList" class="grid grid-cols-1 gap-4"></div>
+      <!-- SECTION 2: EXERCISES -->
+      <section id="tab-exercise" class="card hidden">
+        <h2>Guided Exercises</h2>
+        <p style="color: var(--muted);">Complete each drill and check your answer.</p>
+        <div id="exercisesList"></div>
       </section>
 
-      <!-- SECTION 3: GAME ARENA (SENTENCE SCRAMBLE) -->
-      <section id="tab-game" class="tab-section hidden space-y-6 animate-fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Sentence Scramble Challenge</h1>
-            <p class="text-sm text-slate-500">Build grammatically correct military English sentences in order to rack up streaks!</p>
-          </div>
-          <div class="flex items-center gap-2 sm:gap-3">
-            <div class="bg-slate-900 text-white px-3.5 py-2 rounded-xl flex items-center gap-2 shadow">
-              <i class="fa-solid fa-trophy text-amber-400"></i>
-              <span class="text-xs text-slate-400 font-semibold">High Score</span>
-              <span id="gameHighScore" class="font-extrabold text-amber-400">0</span>
-            </div>
-            <div class="bg-white border border-slate-200 px-3.5 py-2 rounded-xl flex items-center gap-2 shadow-sm">
-              <i class="fa-solid fa-fire text-orange-500"></i>
-              <span class="text-xs text-slate-500 font-semibold">Streak</span>
-              <span id="gameStreak" class="font-extrabold text-slate-900">0</span>
-            </div>
-            <div class="bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl flex items-center gap-2">
-              <span class="text-xs text-emerald-700 font-semibold">Score</span>
-              <span id="gameScore" class="font-extrabold text-emerald-700">0</span>
-            </div>
-          </div>
+      <!-- SECTION 3: GAME -->
+      <section id="tab-game" class="card hidden">
+        <h2>Sentence Scramble Arena</h2>
+        <div id="gameMeta" style="margin-bottom: 10px;"></div>
+        <p id="gameHint" style="color: var(--muted);"></p>
+        <div class="answer-tray" id="answerTray"></div>
+        <div class="word-pool" id="wordPool"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="success" onclick="checkGameAnswer()">Check Sentence</button>
+          <button onclick="loadGameRound()">Reset Round</button>
+          <button class="primary" onclick="nextGameRound()">Next Round</button>
         </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 max-w-4xl mx-auto">
-          <div class="flex items-center justify-between mb-4">
-            <span id="gameTopicBadge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wide">Book 1 &bull; Simple Present</span>
-            <span id="gameRoundLabel" class="text-xs font-bold text-slate-400">Round 1 / 6</span>
-          </div>
-
-          <div class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Your Answer (tap words below to build)</div>
-          <div id="gameAnswerBox" class="min-h-[76px] p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-wrap gap-2 items-center transition">
-            <span class="text-slate-400 text-sm italic">Tap word tiles below to construct the sentence...</span>
-          </div>
-
-          <div class="mt-6 mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Word Bank</div>
-          <div id="gameWordBank" class="flex flex-wrap gap-2.5 min-h-[52px]"></div>
-
-          <!-- Hint & Feedback Banner -->
-          <div id="gameFeedback" class="mt-5 hidden p-3.5 rounded-xl text-sm font-semibold flex items-center gap-2"></div>
-
-          <!-- Action Buttons -->
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
-            <div class="flex items-center gap-2">
-              <button onclick="clearGameAnswer()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                <i class="fa-solid fa-eraser mr-1.5"></i> Clear
-              </button>
-              <button onclick="showGameHint()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold text-sm transition">
-                <i class="fa-solid fa-lightbulb mr-1.5"></i> Hint
-              </button>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="gameCheckBtn" onclick="checkGameSentence()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
-                <i class="fa-solid fa-check mr-1.5"></i> Check Sentence
-              </button>
-              <button id="gameNextBtn" onclick="nextGameRound()" class="hidden px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow transition">
-                Next Round <i class="fa-solid fa-arrow-right ml-1.5"></i>
-              </button>
-            </div>
-          </div>
-        </div>
+        <p id="gameFeedback" style="margin-top:12px; font-weight:600;"></p>
       </section>
 
-      <!-- SECTION 4: QUIZ (TIMED ASSESSMENT) -->
-      <section id="tab-quiz" class="tab-section hidden space-y-6 animate-fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Timed Grammar Quiz</h1>
-            <p class="text-sm text-slate-500">Formal assessment with countdown timer, randomized order, and live gradebook sync.</p>
-          </div>
+      <!-- SECTION 4: QUIZ -->
+      <section id="tab-quiz" class="card hidden">
+        <h2>Timed Command Quiz</h2>
+        <div id="quizContainer"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button class="success" onclick="submitQuiz()">Submit Quiz</button>
+          <button onclick="renderQuiz()">Restart Quiz</button>
         </div>
-
-        <!-- Quiz Intro Card -->
-        <div id="quizIntro" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center max-w-2xl mx-auto">
-          <div class="w-16 h-16 rounded-2xl bg-slate-900 text-emerald-400 flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <i class="fa-solid fa-file-signature text-2xl"></i>
-          </div>
-          <h2 class="text-xl font-extrabold text-slate-900 mb-2">Ready for Your Assessment?</h2>
-          <p class="text-sm text-slate-500 mb-6">You will receive randomized multiple-choice &amp; Cloze questions pulled directly from the JFLTC Question Bank (including any custom questions added by your teacher).</p>
-          <div class="grid grid-cols-3 gap-3 mb-8 max-w-md mx-auto">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <div class="text-lg font-extrabold text-slate-900" id="quizIntroCount">8</div>
-              <div class="text-[11px] font-semibold text-slate-500 uppercase">Questions</div>
-            </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <div class="text-lg font-extrabold text-slate-900">05:00</div>
-              <div class="text-[11px] font-semibold text-slate-500 uppercase">Time Limit</div>
-            </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <div class="text-lg font-extrabold text-emerald-600">70%</div>
-              <div class="text-[11px] font-semibold text-slate-500 uppercase">Pass Mark</div>
-            </div>
-          </div>
-          <button onclick="startQuiz()" class="px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-600/20 transition text-sm">
-            <i class="fa-solid fa-play mr-2"></i> Start Timed Quiz
-          </button>
-        </div>
-
-        <!-- Quiz Active Runner -->
-        <div id="quizActive" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
-          <!-- Main Question Area -->
-          <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
-                <span id="quizQMeta" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold uppercase">Book 1 &bull; Multiple Choice</span>
-                <span id="quizTimer" class="px-3 py-1 rounded-lg bg-slate-900 text-amber-400 font-mono font-bold text-sm flex items-center gap-2">
-                  <i class="fa-regular fa-clock"></i> 05:00
-                </span>
-              </div>
-              <div id="quizQNumber" class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-2">Question 1 of 8</div>
-              <h3 id="quizQText" class="text-lg sm:text-xl font-bold text-slate-900 mb-6 leading-snug">Loading question...</h3>
-              <div id="quizOptions" class="space-y-3"></div>
-            </div>
-            <div class="flex items-center justify-between mt-8 pt-5 border-t border-slate-100">
-              <button id="quizPrevBtn" onclick="navigateQuiz(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition disabled:opacity-40">
-                <i class="fa-solid fa-arrow-left mr-1.5"></i> Previous
-              </button>
-              <button id="quizNextBtn" onclick="navigateQuiz(1)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
-                Next <i class="fa-solid fa-arrow-right ml-1.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Question Navigator Sidebar -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 h-fit">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Question Navigator</div>
-            <div id="quizNavGrid" class="grid grid-cols-4 gap-2 mb-5"></div>
-            <button onclick="confirmSubmitQuiz()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
-              <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Quiz
-            </button>
-          </div>
-        </div>
-
-        <!-- Quiz Results View -->
-        <div id="quizResults" class="hidden space-y-6"></div>
+        <p id="quizResult" style="margin-top:12px; font-weight:700;"></p>
       </section>
 
-      <!-- SECTION 5: TEACHER MONITOR DASHBOARD -->
-      <section id="tab-teacher" class="tab-section hidden space-y-6 animate-fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- SECTION 5: TEACHER MONITOR & LESSON STUDIO -->
+      <section id="tab-teacher" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Teacher Monitor Dashboard</h1>
-            <p class="text-sm text-slate-500">Track student performance across Sessions 1–3, manage the Question Bank, and export CSV reports.</p>
+            <h2>Teacher Monitor &amp; Instructor Lesson Studio</h2>
+            <p style="color:var(--muted); margin:0;">Author lessons for all 4 sections, export <code>jfltc-lessons.json</code>, and export student CSVs.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openAddQuestionModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
-              <i class="fa-solid fa-plus text-emerald-400"></i> Add Question
-            </button>
-            <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
-              <i class="fa-solid fa-file-csv"></i> Export CSV
-            </button>
-          </div>
-        </div>
-
-        <!-- KPI Summary Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-400">Total Students</span>
-              <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-users"></i></span>
-            </div>
-            <div id="kpiStudents" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
-            <div id="kpiCohortNote" class="text-xs text-slate-500 mt-1">Across selected session</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-400">Avg Quiz Score</span>
-              <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-chart-simple"></i></span>
-            </div>
-            <div id="kpiAvgScore" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0%</div>
-            <div class="text-xs text-slate-500 mt-1">Target benchmark: 75%</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-400">Exercises Done</span>
-              <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
-            </div>
-            <div id="kpiExercises" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
-            <div class="text-xs text-slate-500 mt-1">Total drills submitted</div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase text-slate-400">Needs Review</span>
-              <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></span>
-            </div>
-            <div id="kpiNeedsReview" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</div>
-            <div class="text-xs text-slate-500 mt-1">Quiz score below 70%</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="primary" onclick="exportGradebookCSV()">Export CSV</button>
+            <button class="success" onclick="exportLessonsJSON()">Export JSON</button>
+            <button onclick="document.getElementById('importJsonInput').click()">Import JSON</button>
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+            <button class="danger" onclick="resetDefaults()">Reset Defaults</button>
           </div>
         </div>
 
-        <!-- Search & Filter Bar -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="relative flex-1 max-w-md">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-              <input id="studentSearch" oninput="renderTeacherTable()" type="text" placeholder="Search student name or rank..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div class="flex items-center gap-2">
-              <select id="statusFilter" onchange="renderTeacherTable()" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <option value="All">All Statuses</option>
-                <option value="Active">Active</option>
-                <option value="Needs Review">Needs Review</option>
-              </select>
-            </div>
+        <h3 style="margin-top:20px;">Cohort Roster</h3>
+        <table>
+          <thead>
+            <tr><th>Student</th><th>Session</th><th>Quiz Score</th><th>Status</th></tr>
+          </thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;" />
+
+        <div id="studioLockBanner" class="mfup-item" style="margin-bottom:16px;">
+          <strong>Studio PIN Lock</strong>
+          <p style="margin:6px 0; color:var(--muted);">Default PIN is <code>1945</code>. Unlock to edit lessons, exercises, game rounds, and quiz questions.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="studioPinInput" type="password" placeholder="Enter PIN (1945)" />
+            <button class="primary" onclick="unlockStudio()">Unlock Studio</button>
+            <button onclick="togglePinLock()">Toggle PIN Lock</button>
+          </div>
+        </div>
+
+        <div id="studioWorkspace">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <label style="color:var(--muted);">
+              Editing Book:
+              <select id="studioBookSelect" onchange="loadStudioBook(this.value)"></select>
+            </label>
+            <button class="primary" onclick="createNewBook()">+ New Book</button>
+            <button onclick="duplicateCurrentBook()">Duplicate</button>
+            <button class="danger" onclick="deleteCurrentBook()">Delete Book</button>
           </div>
 
-          <!-- Progress Table -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-3 px-4">Student</th>
-                  <th class="py-3 px-4">Cohort</th>
-                  <th class="py-3 px-4">Book Progress</th>
-                  <th class="py-3 px-4">Latest Quiz</th>
-                  <th class="py-3 px-4">Game High Score</th>
-                  <th class="py-3 px-4">Status</th>
-                </tr>
-              </thead>
-              <tbody id="teacherTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-            </table>
+          <div class="studio-tabs">
+            <button id="studioTabExplain" class="active" onclick="switchStudioTab('explain')">Grammar Explain</button>
+            <button id="studioTabExercises" onclick="switchStudioTab('exercises')">Exercises</button>
+            <button id="studioTabGames" onclick="switchStudioTab('games')">Game Rounds</button>
+            <button id="studioTabQuiz" onclick="switchStudioTab('quiz')">Quiz Bank</button>
+          </div>
+
+          <!-- Studio: Grammar Explain -->
+          <div id="studioPanelExplain">
+            <div class="form-grid">
+              <label>Book Key<input id="editBookKey" placeholder="Book 7" /></label>
+              <label>Level Badge<input id="editBookLevel" placeholder="ECL B1" /></label>
+              <label>Lesson Title<input id="editBookTitle" placeholder="Reported Speech" /></label>
+              <label>Signal Words (comma-separated)<input id="editBookSignals" placeholder="said, reported, told" /></label>
+            </div>
+            <div class="form-grid">
+              <label>Meaning<input id="editMeaning" /></label>
+              <label>Form<input id="editForm" /></label>
+              <label>Use<input id="editUse" /></label>
+              <label>Phonology<input id="editPhonology" /></label>
+            </div>
+            <div class="form-grid">
+              <label>Examples (one per line)<textarea id="editExamples"></textarea></label>
+              <label>CCQs (one per line: Question | Answer)<textarea id="editCCQs"></textarea></label>
+            </div>
+            <button class="success" onclick="saveGrammarStudio()">Save Grammar Explain</button>
+          </div>
+
+          <!-- Studio: Exercises -->
+          <div id="studioPanelExercises" class="hidden">
+            <div id="studioExercisesList"></div>
+            <button class="primary" style="margin-top:10px;" onclick="addStudioExercise()">+ Add Drill</button>
+          </div>
+
+          <!-- Studio: Games -->
+          <div id="studioPanelGames" class="hidden">
+            <div id="studioGamesList"></div>
+            <button class="primary" style="margin-top:10px;" onclick="addStudioGame()">+ Add Game Round</button>
+          </div>
+
+          <!-- Studio: Quiz -->
+          <div id="studioPanelQuiz" class="hidden">
+            <div id="studioQuizList"></div>
+            <button class="primary" style="margin-top:10px;" onclick="addStudioQuizItem()">+ Add Quiz Question</button>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- MODAL: ADD NEW QUESTION TO QUESTION BANK -->
-  <div id="addQuestionModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fade-in">
-      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
-        <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-database text-emerald-400"></i> Add to Question Bank</h3>
-        <button onclick="closeAddQuestionModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <form onsubmit="handleAddQuestion(event)" class="p-5 space-y-4">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Book #</label>
-            <input id="nqBook" type="number" min="1" max="30" value="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Topic Tag</label>
-            <input id="nqTopic" type="text" placeholder="e.g. Modals" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Question Prompt</label>
-          <textarea id="nqText" rows="2" placeholder="Soldiers ___ report to the commander at 0600 hours." required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <input id="nqOpt0" type="text" placeholder="Option A" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input id="nqOpt1" type="text" placeholder="Option B" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input id="nqOpt2" type="text" placeholder="Option C" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input id="nqOpt3" type="text" placeholder="Option D" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Correct Option</label>
-            <select id="nqCorrect" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
-              <option value="0">Option A</option>
-              <option value="1">Option B</option>
-              <option value="2">Option C</option>
-              <option value="3">Option D</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Explanation</label>
-            <input id="nqExplain" type="text" placeholder="Brief grammar rule" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" onclick="closeAddQuestionModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">Save to Bank</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: CUSTOM CONFIRM SUBMIT QUIZ (Never uses browser confirm/alert) -->
-  <div id="submitQuizModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-6 text-center animate-fade-in">
-      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
-        <i class="fa-solid fa-paper-plane text-lg"></i>
-      </div>
-      <h3 class="font-extrabold text-lg text-slate-900 mb-1">Submit Quiz Now?</h3>
-      <p id="submitQuizModalText" class="text-sm text-slate-500 mb-5">Your score will be graded immediately and saved to the Teacher Monitor.</p>
-      <div class="flex justify-center gap-2">
-        <button onclick="document.getElementById('submitQuizModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Keep Working</button>
-        <button onclick="finishQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">Yes, Submit</button>
-      </div>
-    </div>
-  </div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    /* =========================================================================
-       STATE & DATA STORE
-       ========================================================================= */
-    let currentRole = 'student';
-    let currentTab = 'explain';
-    let currentCohort = 'Session 1';
-    let soundEnabled = true;
+    const STORAGE_KEY = 'jfltc_platform_state_v1';
+    const CUSTOM_LESSONS_KEY = 'jfltc_custom_lessons_v1';
+    const STUDIO_SECURITY_KEY = 'jfltc_studio_security_v1';
 
-    // Synthesized Audio via Tone.js (Zero external audio files)
-    function playSFX(type) {
-      if (!soundEnabled || typeof Tone === 'undefined') return;
-      try {
-        if (Tone.context.state !== 'running') Tone.context.resume();
-        const synth = new Tone.Synth().toDestination();
-        if (type === 'correct') {
-          synth.triggerAttackRelease('C5', '8n');
-          setTimeout(() => synth.triggerAttackRelease('E5', '8n'), 90);
-        } else if (type === 'wrong') {
-          synth.triggerAttackRelease('G3', '8n');
-        } else if (type === 'click') {
-          synth.triggerAttackRelease('A4', '32n');
-        } else if (type === 'win') {
-          synth.triggerAttackRelease('C5', '8n');
-          setTimeout(() => synth.triggerAttackRelease('E5', '8n'), 100);
-          setTimeout(() => synth.triggerAttackRelease('G5', '4n'), 200);
-        }
-      } catch (e) { /* Ignore audio errors if blocked */ }
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('soundToggleBtn').innerHTML = soundEnabled
-        ? '<i class="fa-solid fa-volume-high"></i> SFX On'
-        : '<i class="fa-solid fa-volume-xmark"></i> SFX Off';
-    }
-
-    let toastTimeout = null;
-    function showToast(message, icon = 'fa-circle-check', colorClass = 'text-emerald-400') {
-      const toast = document.getElementById('toast');
-      const toastIcon = document.getElementById('toastIcon');
-      const toastMsg = document.getElementById('toastMsg');
-      if (!toast || !toastIcon || !toastMsg) return;
-      toastIcon.className = `fa-solid ${icon} ${colorClass} text-lg`;
-      toastMsg.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
-    }
-
-    // Grammar Lessons Data (Books 1–6 populated, Books 7–30 placeholders generated)
-    const grammarLessons = {
-      1: {
-        title: "Simple Present & Military Routines",
-        level: "Book 1 &bull; Foundations",
-        meaning: "Describes daily habits, fixed schedules, general facts, and permanent military duties.",
-        form: "Affirmative: Subject + V1 (add -s/-es for he/she/it)\nNegative: Subject + do/does + not + V1\nQuestion: Do/Does + Subject + V1?",
-        use: "Use for base schedules (PT, formation, mess hall hours) and standing orders.",
-        phonology: "Third-person -s is pronounced /s/ after voiceless sounds (reports), /z/ after voiced sounds (patrols), and /ɪz/ after sibilants (marches).",
-        signals: ["every day", "always", "at 0600", "usually", "never", "on Mondays"],
-        examples: [
-          "The platoon <strong>stands</strong> formation at 0600 hours every morning.",
-          "The duty officer <strong>checks</strong> the perimeter log before midnight.",
-          "New recruits <strong>do not carry</strong> live ammunition during basic drill."
-        ],
-        ccqs: [
-          { q: "Are we talking about one single event yesterday, or a regular routine?", a: "A regular, repeated routine." },
-          { q: "Do we add -s to 'check' when the subject is 'the officers' (plural)?", a: "No. Only for singular third-person subjects (he/she/it/the officer)." }
-        ]
+    // Default seed data (fallback if jfltc-lessons.json is absent)
+    const defaultGrammarLessons = {
+      'Book 1': {
+        level: 'ECL A1',
+        title: 'Present Simple — Daily Routines',
+        signals: ['every day', 'usually', 'at 0600'],
+        meaning: 'Describes habitual actions and current facts.',
+        form: 'Subject + base verb (or verb + s/es for he/she/it)',
+        use: 'Schedules, duty rosters, and daily briefings.',
+        phonology: 'Final /s/, /z/, or /ɪz/ sound on third-person verbs.',
+        examples: ['Cadets <strong>report</strong> to the parade ground at 0600.', 'The instructor <strong>checks</strong> attendance.'],
+        ccqs: ['Is this happening right now or every day? | Every day', 'Do we add -s for they? | No']
       },
-      2: {
-        title: "Present Continuous & Active Operations",
-        level: "Book 2 &bull; Foundations",
-        meaning: "Describes an action happening right now at the moment of speaking, or a temporary current assignment.",
-        form: "Affirmative: Subject + am/is/are + V-ing\nNegative: Subject + am/is/are + not + V-ing\nQuestion: Am/Is/Are + Subject + V-ing?",
-        use: "Use for live radio updates, current training drills, and temporary deployments.",
-        phonology: "In natural speech, 'am/is/are' are contracted: He's radioing / They're moving. The -ing ending uses the velar nasal /ŋ/.",
-        signals: ["right now", "at the moment", "currently", "listen!", "this week"],
-        examples: [
-          "Alpha Squad <strong>is moving</strong> toward Checkpoint Bravo right now.",
-          "The mechanics <strong>are inspecting</strong> the armored vehicles this afternoon.",
-          "Are you <strong>receiving</strong> my transmission clearly?"
-        ],
-        ccqs: [
-          { q: "If Alpha Squad 'is moving', is the action finished?", a: "No, it is in progress right now." },
-          { q: "Can we say 'I am knowing the password'?", a: "No. 'Know' is a stative verb; use 'I know the password'." }
-        ]
-      },
-      3: {
-        title: "Modals of Obligation: Must, Have to, Should",
-        level: "Book 3 &bull; Orders & Advice",
-        meaning: "Expresses necessity, strict military rules (must/have to), or strong recommendations (should).",
-        form: "Subject + must / should + base verb (V1)\nSubject + have/has to + base verb (V1)",
-        use: "'Must' is common for official orders and rules. 'Must not' means strictly prohibited. 'Don't have to' means optional.",
-        phonology: "'Must' often reduces to /məst/ in connected speech; 'have to' is frequently pronounced /ˈhæftə/.",
-        signals: ["by regulation", "mandatory", "required", "recommended", "strictly"],
-        examples: [
-          "All personnel <strong>must wear</strong> hearing protection on the firing range.",
-          "You <strong>must not enter</strong> the restricted bunker without clearance.",
-          "Cadets <strong>should review</strong> their field manuals before the exam."
-        ],
-        ccqs: [
-          { q: "If the sign says 'You must not smoke', is smoking optional?", a: "No, it is strictly prohibited." },
-          { q: "What is the difference between 'must not' and 'don't have to'?", a: "'Must not' = forbidden. 'Don't have to' = not necessary (optional)." }
-        ]
-      },
-      4: {
-        title: "Simple Past & Field Reports",
-        level: "Book 4 &bull; Reporting Events",
-        meaning: "Describes completed actions that happened at a specific time in the past.",
-        form: "Regular: Subject + V-ed\nIrregular: Subject + V2 (went, saw, wrote)\nNegative/Question: did not / Did + Subject + V1",
-        use: "Essential for After Action Reports (AARs), incident logs, and debriefings.",
-        phonology: "Regular -ed endings sound like /t/ (checked), /d/ (secured), or /ɪd/ (reported) depending on the final consonant.",
-        signals: ["yesterday", "last night", "at 2200 hours", "two days ago", "in 2025"],
-        examples: [
-          "The convoy <strong>departed</strong> the base at 0530 hours yesterday.",
-          "Corporal Davis <strong>submitted</strong> the maintenance report two hours ago.",
-          "Did the patrol <strong>observe</strong> any suspicious activity near the gate?"
-        ],
-        ccqs: [
-          { q: "In 'Did the patrol observe...', why is it 'observe' and not 'observed'?", a: "Because 'did' already marks the past tense; the main verb returns to base form (V1)." },
-          { q: "Is the convoy still departing?", a: "No, the action started and finished in the past." }
-        ]
-      },
-      5: {
-        title: "Future Forms: Will vs. Be Going To",
-        level: "Book 5 &bull; Planning & Briefings",
-        meaning: "Used to talk about future operations, plans, predictions, and instant decisions.",
-        form: "will + V1 (spontaneous/promise/formal briefing)\nam/is/are + going to + V1 (prior plan/evidence)",
-        use: "Commanders use 'will' in formal operations orders; instructors use 'going to' for scheduled class plans.",
-        phonology: "'Will' contracts to 'll (/l/); 'going to' often reduces to 'gonna' /ˈɡɒnə/ in rapid informal speech (avoid in formal writing).",
-        signals: ["tomorrow", "next week", "at 1400", "soon", "in the next briefing"],
-        examples: [
-          "The battalion <strong>will conduct</strong> night navigation exercises tomorrow.",
-          "We <strong>are going to inspect</strong> the barracks at 1600 hours.",
-          "Roger that, sir. I <strong>will relay</strong> the message immediately."
-        ],
-        ccqs: [
-          { q: "Which form fits a sudden promise made right now: 'I ___ help you carry that'?", a: "'will' (I'll help you)." },
-          { q: "Which form fits a plan decided earlier this morning?", a: "'be going to'." }
-        ]
-      },
-      6: {
-        title: "Passive Voice in Technical Manuals",
-        level: "Book 6 &bull; Procedures",
-        meaning: "Focuses on the action or the object receiving the action rather than who performs it.",
-        form: "Subject (object) + be (am/is/are/was/were) + Past Participle (V3)",
-        use: "Widely used in military SOPs, equipment manuals, and formal reports.",
-        phonology: "The auxiliary 'be' is usually unstressed while the past participle carries the main sentence stress.",
-        signals: ["by", "is checked", "was repaired", "must be secured", "are issued"],
-        examples: [
-          "Weapons <strong>are cleaned</strong> and <strong>inspected</strong> after every field exercise.",
-          "The radio tower <strong>was repaired</strong> by the signal team last night.",
-          "All sensitive documents <strong>must be locked</strong> in the safe."
-        ],
-        ccqs: [
-          { q: "In 'Weapons are cleaned after every exercise', is it important WHO cleaned them?", a: "No, the focus is on the weapons and the standard procedure." },
-          { q: "What verb form always follows 'be' in the passive voice?", a: "The Past Participle (V3)." }
-        ]
+      'Book 2': {
+        level: 'ECL A2',
+        title: 'Past Simple — Completed Actions',
+        signals: ['yesterday', 'last week', 'at 1400'],
+        meaning: 'Describes actions finished at a specific past time.',
+        form: 'Subject + past verb (-ed or irregular)',
+        use: 'Incident logs and completed training runs.',
+        phonology: 'Reduced did you /ˈdɪdʒə/ in questions.',
+        examples: ['The squad <strong>completed</strong> the march at 1500.', 'We <strong>briefed</strong> the shift leader.'],
+        ccqs: ['Is the march still going on? | No, it is finished.']
       }
     };
 
-    // Exercises (Guided Practice)
-    const exercisesData = [
-      { id: 1, book: 1, prompt: "The sergeant ______ (inspect) the uniforms every Monday at 0700.", answer: "inspects", hint: "Third-person singular subject ('The sergeant') in Simple Present." },
-      { id: 2, book: 2, prompt: "Listen! The radar operator ______ (report) an incoming aircraft right now.", answer: "is reporting", hint: "Happening right now: am/is/are + V-ing." },
-      { id: 3, book: 3, prompt: "All personnel ______ (must / must not) leave classified files on their desk.", answer: "must not", hint: "Strict prohibition rule." },
-      { id: 4, book: 4, prompt: "Yesterday, the reconnaissance team ______ (complete) the mission before dawn.", answer: "completed", hint: "Completed action at a specific time yesterday (Simple Past)." },
-      { id: 5, book: 5, prompt: "Roger, sir. I ______ (send) the updated coordinates immediately.", answer: "will send", hint: "Instant decision/promise made at the moment of speaking." },
-      { id: 6, book: 6, prompt: "Every vehicle ______ (check) by the motor pool before departure.", answer: "is checked", hint: "Passive voice in Simple Present: is/are + V3." }
+    const defaultExercises = [
+      { book: 'Book 1', prompt: 'The officer _____ (arrive) at 0700 every morning.', answer: 'arrives', hint: 'Third-person singular present simple.' },
+      { book: 'Book 2', prompt: 'Yesterday we _____ (review) the safety checklist.', answer: 'reviewed', hint: 'Past simple regular verb.' }
     ];
-    let completedExercises = new Set();
 
-    // Game Data: Sentence Scramble
-    const gameRounds = [
-      { topic: "Book 1 • Simple Present", words: ["The", "platoon", "stands", "formation", "at", "0600", "hours."], hint: "Starts with the subject 'The platoon'." },
-      { topic: "Book 2 • Present Continuous", words: ["Alpha", "team", "is", "moving", "to", "Checkpoint", "Bravo."], hint: "Subject + is + V-ing + destination." },
-      { topic: "Book 3 • Modals", words: ["All", "cadets", "must", "wear", "hearing", "protection."], hint: "Obligation modal comes right after 'All cadets'." },
-      { topic: "Book 4 • Simple Past", words: ["The", "convoy", "departed", "the", "base", "yesterday."], hint: "Past verb 'departed' follows 'The convoy'." },
-      { topic: "Book 5 • Future", words: ["We", "will", "conduct", "night", "drills", "tomorrow."], hint: "Starts with 'We will conduct...'." },
-      { topic: "Book 6 • Passive Voice", words: ["The", "radio", "was", "repaired", "by", "the", "technician."], hint: "Object first: 'The radio was...'." }
+    const defaultGameRounds = [
+      { topic: 'Book 1', words: ['The', 'cadet', 'reads', 'the', 'manual.'], hint: 'Subject + verb + object.' },
+      { topic: 'Book 2', words: ['They', 'finished', 'the', 'drill', 'early.'], hint: 'Past simple sentence.' }
     ];
-    let gameIdx = 0;
-    let gameSelected = [];
-    let gameScore = 0;
-    let gameStreak = 0;
+
+    const defaultQuiz = [
+      {
+        book: 'Book 1',
+        topic: 'Present Simple',
+        text: 'Which sentence is grammatically correct?',
+        options: ['He go to lab.', 'He goes to lab.', 'He going to lab.', 'He is go to lab.'],
+        correct: 1,
+        explain: 'Third-person singular uses "goes".'
+      }
+    ];
+
+    const defaultStudents = [
+      { name: 'Cadet Bat-Erdene', session: 'Session 1', score: '92%', status: 'Completed' },
+      { name: 'Lt. Nomin', session: 'Session 1', score: '88%', status: 'Completed' },
+      { name: 'Sgt. Temuulen', session: 'Session 2', score: '—', status: 'In Progress' }
+    ];
+
+    let grammarLessons = structuredClone(defaultGrammarLessons);
+    let exercisesData = structuredClone(defaultExercises);
+    let gameRounds = structuredClone(defaultGameRounds);
+    let questionBank = structuredClone(defaultQuiz);
+    let studentsData = structuredClone(defaultStudents);
+
+    let currentRole = 'student';
+    let currentTab = 'explain';
+    let currentBook = 'Book 1';
+    let gameIndex = 0;
     let gameHighScore = 0;
+    let completedExercises = new Set();
+    let selectedTrayWords = [];
+    let quizSelections = {};
+    let studioActiveTab = 'explain';
+    let studioEditingBook = 'Book 1';
 
-    // Quiz Question Bank (Live array—Teacher can add new items!)
-    let questionBank = [
-      { book: 1, topic: "Simple Present", text: "Every morning, the duty NCO ___ the flagpole area before sunrise.", options: ["check", "checks", "checking", "checked"], correct: 1, explain: "Singular third-person subject 'the duty NCO' requires -s in Simple Present." },
-      { book: 2, topic: "Present Continuous", text: "Stand by—the engineers ___ the bridge right now.", options: ["repair", "repaired", "are repairing", "will repair"], correct: 2, explain: "The signal phrase 'right now' indicates Present Continuous (are + V-ing)." },
-      { book: 3, topic: "Modals", text: "You ___ enter the ammunition depot without an escort. It is strictly forbidden.", options: ["must not", "don't have to", "should", "can"], correct: 0, explain: "'Must not' expresses strict prohibition." },
-      { book: 4, topic: "Simple Past", text: "Did the patrol ___ the perimeter fence during the night?", options: ["inspected", "inspects", "inspect", "inspecting"], correct: 2, explain: "After 'Did', always use the base form of the verb (V1)." },
-      { book: 5, topic: "Future Forms", text: "The phone is ringing in the command post. I ___ answer it.", options: ["am going to", "will", "did", "was"], correct: 1, explain: "Use 'will' for spontaneous decisions made at the moment of speaking." },
-      { book: 6, topic: "Passive Voice", text: "All equipment ___ before being returned to the supply room.", options: ["must clean", "must be cleaned", "cleaning", "was clean"], correct: 1, explain: "Modal passive structure: modal + be + past participle (V3)." },
-      { book: 4, topic: "Simple Past", text: "Corporal Lee ___ the incident report to HQ two hours ago.", options: ["submits", "submitted", "is submitting", "will submit"], correct: 1, explain: "'Two hours ago' requires the Simple Past form 'submitted'." },
-      { book: 3, topic: "Modals", text: "Since tomorrow is a holiday, trainees ___ attend morning formation.", options: ["must not", "don't have to", "should not", "cannot"], correct: 1, explain: "'Don't have to' means it is not necessary (optional)." }
-    ];
+    let studioSecurity = {
+      locked: false,
+      pin: '1945',
+      unlocked: true
+    };
 
-    // Student Roster / Progress Records (Realistic sample across 3 sessions)
-    let studentsData = [
-      { id: 1, name: "Cadet B. Bat-Erdene", cohort: "Session 1", book: "Book 6", quiz: 88, game: 540, exercises: 6 },
-      { id: 2, name: "Lt. T. Oyunbold", cohort: "Session 1", book: "Book 6", quiz: 94, game: 620, exercises: 6 },
-      { id: 3, name: "Sgt. M. Enkhjin", cohort: "Session 1", book: "Book 5", quiz: 62, game: 280, exercises: 4 },
-      { id: 4, name: "Cpl. D. Temuulen", cohort: "Session 1", book: "Book 4", quiz: 76, game: 410, exercises: 5 },
-      { id: 5, name: "Cadet N. Anu", cohort: "Session 2", book: "Book 5", quiz: 84, game: 490, exercises: 5 },
-      { id: 6, name: "Lt. S. Ganzorig", cohort: "Session 2", book: "Book 6", quiz: 91, game: 580, exercises: 6 },
-      { id: 7, name: "Sgt. G. Bayarmaa", cohort: "Session 2", book: "Book 3", quiz: 58, game: 190, exercises: 3 },
-      { id: 8, name: "Cadet E. Bilguun", cohort: "Session 3", book: "Book 4", quiz: 79, game: 430, exercises: 4 },
-      { id: 9, name: "Pfc. O. Khulan", cohort: "Session 3", book: "Book 3", quiz: 66, game: 310, exercises: 3 },
-      { id: 10, name: "Lt. B. Munkh-Erdene", cohort: "Session 3", book: "Book 6", quiz: 96, game: 680, exercises: 6 }
-    ];
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
 
-    // Active Quiz State
-    let activeQuizQuestions = [];
-    let quizAnswers = [];
-    let quizCurrentIdx = 0;
-    let quizTimerInterval = null;
-    let quizSecondsLeft = 300;
+    function applyBundleData(data) {
+      if (!data || typeof data !== 'object') return false;
+      let applied = false;
+      if (data.lessons && typeof data.lessons === 'object' && Object.keys(data.lessons).length) {
+        grammarLessons = structuredClone(data.lessons);
+        applied = true;
+      }
+      if (Array.isArray(data.exercises) && data.exercises.length) {
+        exercisesData = structuredClone(data.exercises);
+        applied = true;
+      }
+      if (Array.isArray(data.games) && data.games.length) {
+        gameRounds = structuredClone(data.games);
+        applied = true;
+      }
+      if (Array.isArray(data.quiz) && data.quiz.length) {
+        questionBank = structuredClone(data.quiz);
+        applied = true;
+      }
+      return applied;
+    }
 
-    // Persist & Load state using localStorage
-    const STORAGE_KEY = 'jfltc_english_state_v1';
+    async function loadState() {
+      let hasLocalCustomLessons = false;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (Array.isArray(data.studentsData)) studentsData = data.studentsData;
+          if (typeof data.gameHighScore === 'number') gameHighScore = data.gameHighScore;
+          if (Array.isArray(data.completedExercises)) completedExercises = new Set(data.completedExercises);
+          if (data.currentBook) currentBook = data.currentBook;
+        }
+
+        const customRaw = localStorage.getItem(CUSTOM_LESSONS_KEY);
+        if (customRaw) {
+          const bundle = JSON.parse(customRaw);
+          hasLocalCustomLessons = applyBundleData(bundle);
+        }
+
+        // Auto-load shared jfltc-lessons.json from GitHub Pages if browser has no local overrides yet
+        if (!hasLocalCustomLessons && window.location.protocol !== 'file:') {
+          try {
+            const resp = await fetch('./jfltc-lessons.json', { cache: 'no-store' });
+            if (resp.ok) {
+              const sharedData = await resp.json();
+              if (applyBundleData(sharedData)) {
+                document.getElementById('syncStatusText').textContent = 'Synced with shared jfltc-lessons.json';
+              }
+            }
+          } catch (_) {
+            // Fallback to built-in defaults
+          }
+        }
+
+        const secRaw = localStorage.getItem(STUDIO_SECURITY_KEY);
+        if (secRaw) {
+          const sec = JSON.parse(secRaw);
+          studioSecurity.locked = Boolean(sec.locked);
+          studioSecurity.pin = sec.pin || '1945';
+          studioSecurity.unlocked = !studioSecurity.locked;
+        }
+      } catch (err) {
+        console.error('State load error:', err);
+      }
+
+      const keys = Object.keys(grammarLessons);
+      if (!keys.includes(currentBook)) currentBook = keys[0] || 'Book 1';
+      studioEditingBook = currentBook;
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           studentsData,
-          questionBank,
           gameHighScore,
-          completedExercises: Array.from(completedExercises)
+          completedExercises: Array.from(completedExercises),
+          currentBook
         }));
-      } catch (e) { /* Ignore storage quota errors */ }
-    }
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (Array.isArray(data.studentsData)) studentsData = data.studentsData;
-        if (Array.isArray(data.questionBank)) questionBank = data.questionBank;
-        if (typeof data.gameHighScore === 'number') gameHighScore = data.gameHighScore;
-        if (Array.isArray(data.completedExercises)) completedExercises = new Set(data.completedExercises);
-      } catch (e) { /* Ignore parse errors */ }
+        localStorage.setItem(CUSTOM_LESSONS_KEY, JSON.stringify({
+          lessons: grammarLessons,
+          exercises: exercisesData,
+          games: gameRounds,
+          quiz: questionBank
+        }));
+        localStorage.setItem(STUDIO_SECURITY_KEY, JSON.stringify({
+          locked: studioSecurity.locked,
+          pin: studioSecurity.pin
+        }));
+      } catch (err) {
+        console.error('Save error:', err);
+      }
     }
 
     function setRole(role) {
       currentRole = role;
-      const stuBtn = document.getElementById('roleStudentBtn');
-      const tchBtn = document.getElementById('roleTeacherBtn');
-      if (role === 'student') {
-        stuBtn.className = 'px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-[#eab308] text-slate-950 shadow';
-        tchBtn.className = 'px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white';
-        document.getElementById('profileAvatar').textContent = 'CDT';
-        document.getElementById('profileAvatar').className = 'w-9 h-9 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center';
-        document.getElementById('profileName').textContent = 'Cadet B. Bat-Erdene';
-        document.getElementById('profileSub').textContent = `Student • ${currentCohort}`;
-        if (currentTab === 'teacher') switchTab('explain');
-      } else {
-        tchBtn.className = 'px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-[#eab308] text-slate-950 shadow';
-        stuBtn.className = 'px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white';
-        document.getElementById('profileAvatar').textContent = 'INS';
-        document.getElementById('profileAvatar').className = 'w-9 h-9 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center';
-        document.getElementById('profileName').textContent = 'Senior Instructor';
-        document.getElementById('profileSub').textContent = `Admin • ${currentCohort}`;
+      document.getElementById('roleStudentBtn').classList.toggle('active', role === 'student');
+      document.getElementById('roleTeacherBtn').classList.toggle('active', role === 'teacher');
+      if (role === 'teacher') {
         switchTab('teacher');
+      } else if (currentTab === 'teacher') {
+        switchTab('explain');
       }
-      playSFX('click');
     }
 
     function switchTab(tabId) {
       currentTab = tabId;
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.className = `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left ${
-          active ? 'bg-[#1d3557] text-white shadow' : 'text-slate-600 hover:bg-slate-100'
-        }`;
-        const iconBox = btn.querySelector('span');
-        if (iconBox) {
-          iconBox.className = `w-8 h-8 rounded-lg flex items-center justify-center ${
-            active ? 'bg-[#eab308] text-slate-950' : 'bg-slate-100 text-slate-600'
-          }`;
-        }
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
-
-      // Close mobile drawer if open
-      document.getElementById('sidebar').classList.add('-translate-x-full');
-      document.getElementById('sidebarBackdrop').classList.add('hidden');
-
-      if (tabId === 'teacher') renderTeacherTable();
-      if (tabId === 'quiz' && !quizTimerInterval && document.getElementById('quizActive').classList.contains('hidden')) {
-        document.getElementById('quizIntroCount').textContent = questionBank.length;
-      }
+      ['explain', 'exercise', 'game', 'quiz', 'teacher'].forEach(id => {
+        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabId);
+      });
+      if (tabId === 'explain') renderLesson();
+      if (tabId === 'exercise') renderExercises();
+      if (tabId === 'game') loadGameRound();
+      if (tabId === 'quiz') renderQuiz();
+      if (tabId === 'teacher') renderTeacherMonitor();
     }
 
-    /* =========================================================================
-       SECTION 1: GRAMMAR EXPLAIN
-       ========================================================================= */
     function initBookSelector() {
       const sel = document.getElementById('bookSelector');
-      sel.innerHTML = '';
-      for (let i = 1; i <= 30; i++) {
-        const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = grammarLessons[i]
-          ? `Book ${i}: ${grammarLessons[i].title}`
-          : `Book ${i}: Curriculum Module (Template)`;
-        sel.appendChild(opt);
-      }
-      sel.addEventListener('change', (e) => renderGrammarLesson(Number(e.target.value)));
-      renderGrammarLesson(1);
+      const keys = Object.keys(grammarLessons);
+      sel.innerHTML = keys.map(k => `<option value="${escapeAttr(k)}">${escapeHtml(k)}</option>`).join('');
+      sel.value = currentBook;
+      sel.onchange = () => {
+        currentBook = sel.value;
+        saveState();
+        renderLesson();
+        renderExercises();
+        renderQuiz();
+      };
     }
 
-    function renderGrammarLesson(bookNum) {
-      const container = document.getElementById('grammarLessonContainer');
-      const lesson = grammarLessons[bookNum];
+    function renderLesson() {
+      const lesson = grammarLessons[currentBook];
+      if (!lesson) return;
+      document.getElementById('lessonBadges').innerHTML =
+        `<span class="badge">${escapeHtml(currentBook)}</span>` +
+        `<span class="badge">${escapeHtml(lesson.level || 'ECL')}</span>` +
+        (lesson.signals || []).map(s => `<span class="badge">${escapeHtml(s)}</span>`).join('');
+      document.getElementById('lessonTitle').textContent = lesson.title || currentBook;
+      document.getElementById('mfupMeaning').textContent = lesson.meaning || '';
+      document.getElementById('mfupForm').textContent = lesson.form || '';
+      document.getElementById('mfupUse').textContent = lesson.use || '';
+      document.getElementById('mfupPhonology').textContent = lesson.phonology || '';
 
-      if (!lesson) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-              <i class="fa-solid fa-layer-group text-2xl"></i>
-            </div>
-            <h2 class="text-lg font-extrabold text-slate-800 mb-1">JFLTC Book ${bookNum} — Ready for Content</h2>
-            <p class="text-sm text-slate-500 max-w-md mx-auto">This module slot is structured for your upcoming Book ${bookNum} syllabus (Meaning, Form, Use, Phonology, and CCQs). Select Books 1–6 to explore pre-populated military grammar lessons.</p>
-          </div>`;
-        return;
-      }
+      document.getElementById('lessonExamples').innerHTML = (lesson.examples || [])
+        .map(ex => `<li>${ex}</li>`).join('');
 
-      container.innerHTML = `
-        <div class="bg-[#1d3557] text-white rounded-2xl p-6 shadow-md border-l-4 border-[#eab308] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded bg-[#eab308]/20 text-[#facc15] border border-[#eab308]/40 text-[11px] font-bold uppercase tracking-wider mb-2">${lesson.level}</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold">${lesson.title}</h2>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${lesson.signals.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300">${s}</span>`).join('')}
-          </div>
-        </div>
-
-        <!-- MFUP Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="flex items-center gap-2 text-emerald-600 font-bold text-xs uppercase tracking-wider mb-2">
-              <i class="fa-solid fa-bullseye"></i> Meaning
-            </div>
-            <p class="text-sm text-slate-700 leading-relaxed">${lesson.meaning}</p>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wider mb-2">
-              <i class="fa-solid fa-code"></i> Form
-            </div>
-            <pre class="text-xs sm:text-sm font-mono bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 whitespace-pre-wrap">${lesson.form}</pre>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="flex items-center gap-2 text-amber-600 font-bold text-xs uppercase tracking-wider mb-2">
-              <i class="fa-solid fa-compass"></i> Use
-            </div>
-            <p class="text-sm text-slate-700 leading-relaxed">${lesson.use}</p>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="flex items-center gap-2 text-purple-600 font-bold text-xs uppercase tracking-wider mb-2">
-              <i class="fa-solid fa-wave-square"></i> Phonology
-            </div>
-            <p class="text-sm text-slate-700 leading-relaxed">${lesson.phonology}</p>
-          </div>
-        </div>
-
-        <!-- Military Context Examples -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-quote-left text-emerald-500"></i> Military-Context Examples
-          </h3>
-          <ul class="space-y-2.5">
-            ${lesson.examples.map(ex => `
-              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 text-sm text-slate-800">
-                <i class="fa-solid fa-check-circle text-emerald-500 mt-0.5"></i>
-                <span>${ex}</span>
-              </li>`).join('')}
-          </ul>
-        </div>
-
-        <!-- Collapsible Concept Check Questions (CCQs) -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-circle-question text-amber-500"></i> Concept Check Questions (CCQs)
-          </h3>
-          <div class="space-y-2.5">
-            ${lesson.ccqs.map((ccq, idx) => `
-              <div class="border border-slate-200 rounded-xl overflow-hidden">
-                <button onclick="document.getElementById('ccq-ans-${idx}').classList.toggle('hidden')" class="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-3 transition">
-                  <span class="text-sm font-bold text-slate-800">${idx + 1}. ${ccq.q}</span>
-                  <span class="text-xs font-bold text-emerald-600 shrink-0">Reveal Answer</span>
-                </button>
-                <div id="ccq-ans-${idx}" class="hidden px-4 py-3 bg-emerald-50 border-t border-emerald-100 text-sm font-medium text-emerald-900">
-                  <i class="fa-solid fa-lightbulb text-emerald-600 mr-1.5"></i> ${ccq.a}
-                </div>
-              </div>`).join('')}
-          </div>
-        </div>
-      `;
+      document.getElementById('lessonCCQs').innerHTML = (lesson.ccqs || [])
+        .map(c => `<li>${escapeHtml(c)}</li>`).join('');
     }
 
-    /* =========================================================================
-       SECTION 2: GUIDED EXERCISE
-       ========================================================================= */
     function renderExercises() {
-      const container = document.getElementById('exerciseList');
-      document.getElementById('exerciseTotalCount').textContent = exercisesData.length;
-      document.getElementById('exerciseCompletedCount').textContent = completedExercises.size;
+      const container = document.getElementById('exercisesList');
+      const list = exercisesData.filter(e => !e.book || e.book === currentBook);
+      const items = list.length ? list : exercisesData;
 
-      container.innerHTML = exercisesData.map((ex, i) => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" id="ex-card-${ex.id}">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold uppercase">Book ${ex.book} &bull; Drill #${i + 1}</span>
-            <button onclick="document.getElementById('ex-hint-${ex.id}').classList.toggle('hidden')" class="text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center gap-1">
-              <i class="fa-solid fa-lightbulb"></i> Show Hint
-            </button>
+      container.innerHTML = items.map((ex, idx) => {
+        const key = `${currentBook}-${idx}`;
+        const done = completedExercises.has(key);
+        return `
+          <div class="mfup-item" style="margin-bottom:12px;">
+            <div><strong>Drill ${idx + 1} ${done ? '✓' : ''}</strong>${escapeHtml(ex.prompt)}</div>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <input id="exInput-${idx}" placeholder="Type answer..." />
+              <button class="primary" onclick="checkExercise(${idx}, '${escapeAttr(ex.answer)}', '${escapeAttr(key)}')">Check</button>
+              <button onclick="showToast('${escapeAttr(ex.hint || 'No hint')}')">Hint</button>
+            </div>
+            <div id="exFeedback-${idx}" style="margin-top:6px; font-size:0.88rem;"></div>
           </div>
-          <p class="text-sm sm:text-base font-bold text-slate-900 mb-3">${ex.prompt}</p>
-          <div id="ex-hint-${ex.id}" class="hidden mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800 font-medium">
-            Hint: ${ex.hint}
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input id="ex-input-${ex.id}" type="text" placeholder="Type your answer..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <button onclick="checkExercise(${ex.id})" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
-              Check
-            </button>
-          </div>
-          <div id="ex-fb-${ex.id}" class="mt-3 hidden text-sm font-semibold rounded-xl px-3.5 py-2"></div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function checkExercise(id) {
-      const ex = exercisesData.find(item => item.id === id);
-      const val = document.getElementById(`ex-input-${id}`).value.trim().toLowerCase();
-      const fb = document.getElementById(`ex-fb-${id}`);
-      fb.classList.remove('hidden');
-
-      if (val === ex.answer.toLowerCase()) {
-        fb.className = 'mt-3 text-sm font-semibold rounded-xl px-3.5 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-2';
-        fb.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i> Correct! Well done.';
-        completedExercises.add(id);
-        studentsData[0].exercises = completedExercises.size;
-        document.getElementById('exerciseCompletedCount').textContent = completedExercises.size;
+    function checkExercise(idx, expected, key) {
+      const input = document.getElementById(`exInput-${idx}`);
+      const fb = document.getElementById(`exFeedback-${idx}`);
+      const ok = input.value.trim().toLowerCase() === expected.trim().toLowerCase();
+      if (ok) {
+        completedExercises.add(key);
         saveState();
         updateSidebarStats();
-        playSFX('correct');
+        fb.innerHTML = '<span style="color:var(--accent-2);">Correct!</span>';
       } else {
-        fb.className = 'mt-3 text-sm font-semibold rounded-xl px-3.5 py-2 bg-rose-50 border border-rose-200 text-rose-800 flex items-center gap-2';
-        fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> Not quite. Try again or check the hint!`;
-        playSFX('wrong');
+        fb.innerHTML = `<span style="color:var(--warn);">Try again. Expected: <strong>${escapeHtml(expected)}</strong></span>`;
       }
     }
 
-    function resetExercises() {
-      completedExercises.clear();
-      saveState();
-      renderExercises();
-      showToast('Guided drills reset.', 'fa-rotate-right', 'text-amber-400');
-    }
-
-    /* =========================================================================
-       SECTION 3: GAME ARENA (SENTENCE SCRAMBLE)
-       ========================================================================= */
     function loadGameRound() {
-      const round = gameRounds[gameIdx];
-      gameSelected = [];
-      document.getElementById('gameTopicBadge').textContent = round.topic;
-      document.getElementById('gameRoundLabel').textContent = `Round ${gameIdx + 1} / ${gameRounds.length}`;
-      document.getElementById('gameFeedback').classList.add('hidden');
-      document.getElementById('gameCheckBtn').classList.remove('hidden');
-      document.getElementById('gameNextBtn').classList.add('hidden');
+      if (!gameRounds.length) return;
+      const round = gameRounds[gameIndex % gameRounds.length];
+      selectedTrayWords = [];
+      document.getElementById('gameMeta').innerHTML =
+        `<span class="badge">Round ${(gameIndex % gameRounds.length) + 1} / ${gameRounds.length}</span>` +
+        `<span class="badge">${escapeHtml(round.topic || 'Scramble')}</span>`;
+      document.getElementById('gameHint').textContent = round.hint || '';
+      document.getElementById('gameFeedback').textContent = '';
 
-      const shuffled = [...round.words].sort(() => Math.random() - 0.5);
-      const bank = document.getElementById('gameWordBank');
-      bank.innerHTML = shuffled.map((w, i) => `
-        <button data-word="${w}" data-idx="${i}" onclick="selectGameWord(this)" class="game-tile px-3.5 py-2 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 text-slate-800 font-bold text-sm shadow-sm transition active:scale-95">
-          ${w}
-        </button>
-      `).join('');
-      renderGameAnswerBox();
+      const shuffled = [...(round.words || [])].sort(() => Math.random() - 0.5);
+      const pool = document.getElementById('wordPool');
+      pool.innerHTML = '';
+      shuffled.forEach(w => {
+        const btn = document.createElement('button');
+        btn.textContent = w;
+        btn.onclick = () => {
+          btn.disabled = true;
+          selectedTrayWords.push({ word: w, btn });
+          renderTray();
+        };
+        pool.appendChild(btn);
+      });
+      renderTray();
     }
 
-    function selectGameWord(btn) {
-      playSFX('click');
-      gameSelected.push(btn.dataset.word);
-      btn.classList.add('opacity-30', 'pointer-events-none');
-      renderGameAnswerBox();
+    function renderTray() {
+      const tray = document.getElementById('answerTray');
+      tray.innerHTML = '';
+      selectedTrayWords.forEach((item, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = item.word;
+        btn.onclick = () => {
+          item.btn.disabled = false;
+          selectedTrayWords.splice(i, 1);
+          renderTray();
+        };
+        tray.appendChild(btn);
+      });
     }
 
-    function renderGameAnswerBox() {
-      const box = document.getElementById('gameAnswerBox');
-      if (gameSelected.length === 0) {
-        box.innerHTML = '<span class="text-slate-400 text-sm italic">Tap word tiles below to construct the sentence...</span>';
-        return;
-      }
-      box.innerHTML = gameSelected.map(w => `
-        <span class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-bold text-sm shadow animate-pop">${w}</span>
-      `).join('');
-    }
-
-    function clearGameAnswer() {
-      gameSelected = [];
-      document.querySelectorAll('.game-tile').forEach(btn => btn.classList.remove('opacity-30', 'pointer-events-none'));
-      document.getElementById('gameFeedback').classList.add('hidden');
-      renderGameAnswerBox();
-    }
-
-    function showGameHint() {
+    function checkGameAnswer() {
+      const round = gameRounds[gameIndex % gameRounds.length];
+      const target = (round.words || []).join(' ');
+      const attempt = selectedTrayWords.map(x => x.word).join(' ');
       const fb = document.getElementById('gameFeedback');
-      fb.classList.remove('hidden');
-      fb.className = 'mt-5 p-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800';
-      fb.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-600"></i> Hint: ${gameRounds[gameIdx].hint}`;
-    }
-
-    function checkGameSentence() {
-      const round = gameRounds[gameIdx];
-      const userSent = gameSelected.join(' ');
-      const correctSent = round.words.join(' ');
-      const fb = document.getElementById('gameFeedback');
-      fb.classList.remove('hidden');
-
-      if (userSent === correctSent) {
-        gameStreak++;
-        const pts = 100 + (gameStreak * 20);
-        gameScore += pts;
-        if (gameScore > gameHighScore) gameHighScore = gameScore;
-        studentsData[0].game = Math.max(studentsData[0].game, gameHighScore);
-        document.getElementById('gameScore').textContent = gameScore;
-        document.getElementById('gameStreak').textContent = gameStreak;
-        document.getElementById('gameHighScore').textContent = gameHighScore;
+      if (attempt === target) {
+        gameHighScore += 10;
         saveState();
         updateSidebarStats();
-
-        fb.className = 'mt-5 p-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800';
-        fb.innerHTML = `<i class="fa-solid fa-trophy text-emerald-600"></i> Excellent! +${pts} points (Streak x${gameStreak})`;
-        document.getElementById('gameCheckBtn').classList.add('hidden');
-        document.getElementById('gameNextBtn').classList.remove('hidden');
-        playSFX('win');
+        fb.innerHTML = '<span style="color:var(--accent-2);">Exact match! +10 pts</span>';
       } else {
-        gameStreak = 0;
-        document.getElementById('gameStreak').textContent = gameStreak;
-        fb.className = 'mt-5 p-3.5 rounded-xl text-sm font-semibold flex items-center gap-2 bg-rose-50 border border-rose-200 text-rose-800';
-        fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> Word order is off. Hit Clear and try again!`;
-        playSFX('wrong');
+        fb.innerHTML = `<span style="color:var(--warn);">Not quite. Target: ${escapeHtml(target)}</span>`;
       }
     }
 
     function nextGameRound() {
-      gameIdx = (gameIdx + 1) % gameRounds.length;
+      gameIndex = (gameIndex + 1) % Math.max(1, gameRounds.length);
       loadGameRound();
     }
 
-    /* =========================================================================
-       SECTION 4: TIMED QUIZ
-       ========================================================================= */
-    function startQuiz() {
-      activeQuizQuestions = [...questionBank].sort(() => Math.random() - 0.5);
-      quizAnswers = new Array(activeQuizQuestions.length).fill(null);
-      quizCurrentIdx = 0;
-      quizSecondsLeft = 300;
+    function renderQuiz() {
+      quizSelections = {};
+      document.getElementById('quizResult').textContent = '';
+      const container = document.getElementById('quizContainer');
+      const items = questionBank.filter(q => !q.book || q.book === currentBook);
+      const list = items.length ? items : questionBank;
 
-      document.getElementById('quizIntro').classList.add('hidden');
-      document.getElementById('quizResults').classList.add('hidden');
-      document.getElementById('quizActive').classList.remove('hidden');
-
-      renderQuizQuestion();
-      renderQuizNav();
-      clearInterval(quizTimerInterval);
-      quizTimerInterval = setInterval(() => {
-        quizSecondsLeft--;
-        const m = String(Math.floor(quizSecondsLeft / 60)).padStart(2, '0');
-        const s = String(quizSecondsLeft % 60).padStart(2, '0');
-        document.getElementById('quizTimer').innerHTML = `<i class="fa-regular fa-clock"></i> ${m}:${s}`;
-        if (quizSecondsLeft <= 0) finishQuiz();
-      }, 1000);
+      container.innerHTML = list.map((q, qi) => `
+        <div class="mfup-item" style="margin-bottom:12px;">
+          <strong>Q${qi + 1} (${escapeHtml(q.topic || q.book || 'Quiz')})</strong>
+          <div style="margin:6px 0 10px;">${escapeHtml(q.text)}</div>
+          ${(q.options || []).map((opt, oi) => `
+            <button class="quiz-option" id="q-${qi}-opt-${oi}" onclick="selectQuizOpt(${qi}, ${oi})">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}</button>
+          `).join('')}
+        </div>
+      `).join('');
     }
 
-    function renderQuizQuestion() {
-      const q = activeQuizQuestions[quizCurrentIdx];
-      document.getElementById('quizQMeta').textContent = `Book ${q.book} • ${q.topic}`;
-      document.getElementById('quizQNumber').textContent = `Question ${quizCurrentIdx + 1} of ${activeQuizQuestions.length}`;
-      document.getElementById('quizQText').textContent = q.text;
-
-      const optsDiv = document.getElementById('quizOptions');
-      optsDiv.innerHTML = q.options.map((opt, idx) => {
-        const selected = quizAnswers[quizCurrentIdx] === idx;
-        return `
-          <button onclick="selectQuizOption(${idx})" class="w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 ${
-            selected ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold shadow-sm' : 'border-slate-200 hover:border-slate-300 bg-white text-slate-800 font-medium'
-          }">
-            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold ${
-              selected ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600'
-            }">${String.fromCharCode(65 + idx)}</span>
-            <span>${opt}</span>
-          </button>`;
-      }).join('');
-
-      document.getElementById('quizPrevBtn').disabled = quizCurrentIdx === 0;
-      document.getElementById('quizNextBtn').textContent = quizCurrentIdx === activeQuizQuestions.length - 1 ? 'Review / Finish' : 'Next';
+    function selectQuizOpt(qi, oi) {
+      quizSelections[qi] = oi;
+      const q = questionBank[qi];
+      if (!q) return;
+      (q.options || []).forEach((_, idx) => {
+        const el = document.getElementById(`q-${qi}-opt-${idx}`);
+        if (el) el.classList.toggle('selected', idx === oi);
+      });
     }
 
-    function selectQuizOption(idx) {
-      playSFX('click');
-      quizAnswers[quizCurrentIdx] = idx;
-      renderQuizQuestion();
-      renderQuizNav();
+    function submitQuiz() {
+      const items = questionBank.filter(q => !q.book || q.book === currentBook);
+      const list = items.length ? items : questionBank;
+      let correct = 0;
+      list.forEach((q, qi) => {
+        if (quizSelections[qi] === Number(q.correct)) correct++;
+      });
+      const pct = list.length ? Math.round((correct / list.length) * 100) : 0;
+      document.getElementById('quizResult').textContent = `Score: ${correct} / ${list.length} (${pct}%)`;
+      studentsData.unshift({
+        name: 'Current Student',
+        session: currentBook,
+        score: `${pct}%`,
+        status: 'Submitted'
+      });
+      saveState();
     }
 
-    function navigateQuiz(delta) {
-      const next = quizCurrentIdx + delta;
-      if (next >= activeQuizQuestions.length) {
-        confirmSubmitQuiz();
+    function updateSidebarStats() {
+      document.getElementById('completedCount').textContent = completedExercises.size;
+      document.getElementById('gameHighScore').textContent = gameHighScore;
+    }
+
+    // Teacher Monitor & Studio
+    function renderTeacherMonitor() {
+      document.getElementById('rosterBody').innerHTML = studentsData.map(s => `
+        <tr>
+          <td>${escapeHtml(s.name)}</td>
+          <td>${escapeHtml(s.session)}</td>
+          <td>${escapeHtml(s.score)}</td>
+          <td>${escapeHtml(s.status)}</td>
+        </tr>
+      `).join('');
+
+      updateStudioLockUI();
+      populateStudioBookSelect();
+      loadStudioBook(studioEditingBook);
+    }
+
+    function updateStudioLockUI() {
+      const ws = document.getElementById('studioWorkspace');
+      ws.classList.toggle('hidden', studioSecurity.locked && !studioSecurity.unlocked);
+    }
+
+    function unlockStudio() {
+      const pin = document.getElementById('studioPinInput').value.trim();
+      if (pin === studioSecurity.pin) {
+        studioSecurity.unlocked = true;
+        updateStudioLockUI();
+        showToast('Lesson Studio unlocked.');
+      } else {
+        showToast('Incorrect PIN.');
+      }
+    }
+
+    function togglePinLock() {
+      studioSecurity.locked = !studioSecurity.locked;
+      studioSecurity.unlocked = !studioSecurity.locked;
+      saveState();
+      updateStudioLockUI();
+      showToast(studioSecurity.locked ? 'PIN Lock enabled.' : 'PIN Lock disabled.');
+    }
+
+    function populateStudioBookSelect() {
+      const sel = document.getElementById('studioBookSelect');
+      const keys = Object.keys(grammarLessons);
+      if (!keys.includes(studioEditingBook)) studioEditingBook = keys[0] || 'Book 1';
+      sel.innerHTML = keys.map(k => `<option value="${escapeAttr(k)}">${escapeHtml(k)}</option>`).join('');
+      sel.value = studioEditingBook;
+    }
+
+    function switchStudioTab(tab) {
+      studioActiveTab = tab;
+      ['explain', 'exercises', 'games', 'quiz'].forEach(t => {
+        document.getElementById(`studioTab${capitalize(t)}`).classList.toggle('active', t === tab);
+        document.getElementById(`studioPanel${capitalize(t)}`).classList.toggle('hidden', t !== tab);
+      });
+      if (tab === 'exercises') renderStudioExercises();
+      if (tab === 'games') renderStudioGames();
+      if (tab === 'quiz') renderStudioQuiz();
+    }
+
+    function loadStudioBook(key) {
+      studioEditingBook = key;
+      const lesson = grammarLessons[key] || {};
+      document.getElementById('editBookKey').value = key;
+      document.getElementById('editBookLevel').value = lesson.level || '';
+      document.getElementById('editBookTitle').value = lesson.title || '';
+      document.getElementById('editBookSignals').value = (lesson.signals || []).join(', ');
+      document.getElementById('editMeaning').value = lesson.meaning || '';
+      document.getElementById('editForm').value = lesson.form || '';
+      document.getElementById('editUse').value = lesson.use || '';
+      document.getElementById('editPhonology').value = lesson.phonology || '';
+      document.getElementById('editExamples').value = (lesson.examples || []).join('\n');
+      document.getElementById('editCCQs').value = (lesson.ccqs || []).join('\n');
+      renderStudioExercises();
+      renderStudioGames();
+      renderStudioQuiz();
+    }
+
+    function saveGrammarStudio() {
+      const oldKey = studioEditingBook;
+      const newKey = document.getElementById('editBookKey').value.trim() || oldKey;
+      const updated = {
+        level: document.getElementById('editBookLevel').value.trim() || 'ECL',
+        title: document.getElementById('editBookTitle').value.trim() || newKey,
+        signals: document.getElementById('editBookSignals').value.split(',').map(s => s.trim()).filter(Boolean),
+        meaning: document.getElementById('editMeaning').value.trim(),
+        form: document.getElementById('editForm').value.trim(),
+        use: document.getElementById('editUse').value.trim(),
+        phonology: document.getElementById('editPhonology').value.trim(),
+        examples: document.getElementById('editExamples').value.split('\n').map(s => s.trim()).filter(Boolean),
+        ccqs: document.getElementById('editCCQs').value.split('\n').map(s => s.trim()).filter(Boolean)
+      };
+
+      if (oldKey !== newKey) delete grammarLessons[oldKey];
+      grammarLessons[newKey] = updated;
+      studioEditingBook = newKey;
+      currentBook = newKey;
+
+      saveState();
+      initBookSelector();
+      populateStudioBookSelect();
+      renderLesson();
+      showToast(`Saved ${newKey}.`);
+    }
+
+    function createNewBook() {
+      const nextNum = Object.keys(grammarLessons).length + 1;
+      const key = `Book ${nextNum}`;
+      grammarLessons[key] = {
+        level: 'ECL B1',
+        title: `${key} — Custom Lesson`,
+        signals: [],
+        meaning: '',
+        form: '',
+        use: '',
+        phonology: '',
+        examples: [],
+        ccqs: []
+      };
+      studioEditingBook = key;
+      currentBook = key;
+      saveState();
+      initBookSelector();
+      renderTeacherMonitor();
+      showToast(`Created ${key}.`);
+    }
+
+    function duplicateCurrentBook() {
+      const src = grammarLessons[studioEditingBook];
+      if (!src) return;
+      const key = `${studioEditingBook} (Copy)`;
+      grammarLessons[key] = structuredClone(src);
+      studioEditingBook = key;
+      saveState();
+      initBookSelector();
+      renderTeacherMonitor();
+      showToast(`Duplicated into ${key}.`);
+    }
+
+    function deleteCurrentBook() {
+      const keys = Object.keys(grammarLessons);
+      if (keys.length <= 1) {
+        showToast('At least one book must remain.');
         return;
       }
-      if (next >= 0) {
-        quizCurrentIdx = next;
-        renderQuizQuestion();
-        renderQuizNav();
-      }
-    }
-
-    function renderQuizNav() {
-      const grid = document.getElementById('quizNavGrid');
-      grid.innerHTML = activeQuizQuestions.map((_, i) => {
-        const answered = quizAnswers[i] !== null;
-        const current = i === quizCurrentIdx;
-        return `
-          <button onclick="quizCurrentIdx=${i};renderQuizQuestion();renderQuizNav();" class="h-9 rounded-lg text-xs font-bold transition ${
-            current ? 'bg-slate-900 text-white ring-2 ring-emerald-500' : answered ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
-          }">${i + 1}</button>`;
-      }).join('');
-    }
-
-    function confirmSubmitQuiz() {
-      const unanswered = quizAnswers.filter(a => a === null).length;
-      document.getElementById('submitQuizModalText').textContent = unanswered > 0
-        ? `You have ${unanswered} unanswered question(s). Submit now to grade your attempt?`
-        : 'All questions answered! Submit now to record your score in the Teacher Monitor.';
-      document.getElementById('submitQuizModal').classList.remove('hidden');
-    }
-
-    function finishQuiz() {
-      clearInterval(quizTimerInterval);
-      quizTimerInterval = null;
-      document.getElementById('submitQuizModal').classList.add('hidden');
-      document.getElementById('quizActive').classList.add('hidden');
-
-      let correctCount = 0;
-      activeQuizQuestions.forEach((q, i) => { if (quizAnswers[i] === q.correct) correctCount++; });
-      const pct = Math.round((correctCount / activeQuizQuestions.length) * 100);
-      const passed = pct >= 70;
-
-      // Sync to Student Record in Teacher Monitor
-      studentsData[0].quiz = pct;
+      delete grammarLessons[studioEditingBook];
+      studioEditingBook = Object.keys(grammarLessons)[0];
+      currentBook = studioEditingBook;
       saveState();
-      updateSidebarStats();
-      playSFX(passed ? 'win' : 'wrong');
+      initBookSelector();
+      renderTeacherMonitor();
+      showToast('Book deleted.');
+    }
 
-      const res = document.getElementById('quizResults');
-      res.classList.remove('hidden');
-      res.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center">
-          <div class="w-16 h-16 rounded-full ${passed ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center mx-auto mb-3 text-2xl">
-            <i class="fa-solid ${passed ? 'fa-award' : 'fa-rotate-right'}"></i>
+    function renderStudioExercises() {
+      const el = document.getElementById('studioExercisesList');
+      el.innerHTML = exercisesData.map((ex, i) => `
+        <div class="mfup-item" style="margin-bottom:10px;">
+          <div class="form-grid">
+            <label>Book<input value="${escapeAttr(ex.book || '')}" onchange="exercisesData[${i}].book=this.value;saveState();" /></label>
+            <label>Prompt<input value="${escapeAttr(ex.prompt || '')}" onchange="exercisesData[${i}].prompt=this.value;saveState();" /></label>
+            <label>Answer<input value="${escapeAttr(ex.answer || '')}" onchange="exercisesData[${i}].answer=this.value;saveState();" /></label>
+            <label>Hint<input value="${escapeAttr(ex.hint || '')}" onchange="exercisesData[${i}].hint=this.value;saveState();" /></label>
           </div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Quiz Score: ${pct}%</h2>
-          <p class="text-sm text-slate-500 mt-1 mb-4">You answered ${correctCount} out of ${activeQuizQuestions.length} correctly. Score synced to Teacher Monitor.</p>
-          <button onclick="startQuiz()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">Retake Quiz</button>
+          <button class="danger" onclick="exercisesData.splice(${i},1);saveState();renderStudioExercises();">Remove</button>
         </div>
-
-        <div class="space-y-3">
-          ${activeQuizQuestions.map((q, i) => {
-            const isOk = quizAnswers[i] === q.correct;
-            return `
-              <div class="bg-white rounded-xl border ${isOk ? 'border-emerald-200' : 'border-rose-200'} p-4 shadow-sm">
-                <div class="flex items-start justify-between gap-2 mb-1">
-                  <div class="text-sm font-bold text-slate-900">${i + 1}. ${q.text}</div>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isOk ? 'Correct' : 'Incorrect'}</span>
-                </div>
-                <div class="text-xs text-slate-600 mb-1">Correct Answer: <strong class="text-slate-900">${q.options[q.correct]}</strong></div>
-                <div class="text-xs text-slate-500 italic">${q.explain}</div>
-              </div>`;
-          }).join('')}
-        </div>
-      `;
-      showToast(`Quiz graded (${pct}%) and synced to Teacher Monitor!`);
+      `).join('');
     }
 
-    /* =========================================================================
-       SECTION 5: TEACHER MONITOR DASHBOARD
-       ========================================================================= */
-    function renderTeacherTable() {
-      const search = document.getElementById('studentSearch').value.toLowerCase();
-      const statusFilter = document.getElementById('statusFilter').value;
-
-      const cohortFiltered = studentsData.filter(s => currentCohort === 'All' || s.cohort === currentCohort);
-      const filtered = cohortFiltered.filter(s => {
-        const status = s.quiz >= 70 ? 'Active' : 'Needs Review';
-        const matchSearch = s.name.toLowerCase().includes(search);
-        const matchStatus = statusFilter === 'All' || status === statusFilter;
-        return matchSearch && matchStatus;
-      });
-
-      // Update KPIs
-      document.getElementById('kpiStudents').textContent = cohortFiltered.length;
-      document.getElementById('kpiCohortNote').textContent = currentCohort === 'All' ? 'All 3 sessions' : `Cohort: ${currentCohort}`;
-      const avg = cohortFiltered.length ? Math.round(cohortFiltered.reduce((a, b) => a + b.quiz, 0) / cohortFiltered.length) : 0;
-      document.getElementById('kpiAvgScore').textContent = `${avg}%`;
-      document.getElementById('kpiExercises').textContent = cohortFiltered.reduce((a, b) => a + b.exercises, 0);
-      document.getElementById('kpiNeedsReview').textContent = cohortFiltered.filter(s => s.quiz < 70).length;
-
-      const tbody = document.getElementById('teacherTableBody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400 text-sm">No students match your current filter.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(s => {
-        const needsReview = s.quiz < 70;
-        return `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-3.5 px-4 font-bold text-slate-900">${s.name}</td>
-            <td class="py-3.5 px-4 text-slate-600">${s.cohort}</td>
-            <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">${s.book}</span></td>
-            <td class="py-3.5 px-4 font-extrabold ${needsReview ? 'text-rose-600' : 'text-emerald-600'}">${s.quiz}%</td>
-            <td class="py-3.5 px-4 font-semibold text-slate-700">${s.game} pts</td>
-            <td class="py-3.5 px-4">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${needsReview ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
-                ${needsReview ? 'Needs Review' : 'Active'}
-              </span>
-            </td>
-          </tr>`;
-      }).join('');
+    function addStudioExercise() {
+      exercisesData.push({ book: studioEditingBook, prompt: '', answer: '', hint: '' });
+      saveState();
+      renderStudioExercises();
     }
 
-    function openAddQuestionModal() { document.getElementById('addQuestionModal').classList.remove('hidden'); }
-    function closeAddQuestionModal() { document.getElementById('addQuestionModal').classList.add('hidden'); }
+    function renderStudioGames() {
+      const el = document.getElementById('studioGamesList');
+      el.innerHTML = gameRounds.map((g, i) => `
+        <div class="mfup-item" style="margin-bottom:10px;">
+          <div class="form-grid">
+            <label>Topic<input value="${escapeAttr(g.topic || '')}" onchange="gameRounds[${i}].topic=this.value;saveState();" /></label>
+            <label>Sentence (space-separated)<input value="${escapeAttr((g.words || []).join(' '))}" onchange="gameRounds[${i}].words=this.value.trim().split(/\\s+/).filter(Boolean);saveState();" /></label>
+            <label>Hint<input value="${escapeAttr(g.hint || '')}" onchange="gameRounds[${i}].hint=this.value;saveState();" /></label>
+          </div>
+          <button class="danger" onclick="gameRounds.splice(${i},1);saveState();renderStudioGames();">Remove</button>
+        </div>
+      `).join('');
+    }
 
-    function handleAddQuestion(e) {
-      e.preventDefault();
+    function addStudioGame() {
+      gameRounds.push({ topic: studioEditingBook, words: ['New', 'sentence', 'here.'], hint: '' });
+      saveState();
+      renderStudioGames();
+    }
+
+    function renderStudioQuiz() {
+      const el = document.getElementById('studioQuizList');
+      el.innerHTML = questionBank.map((q, i) => `
+        <div class="mfup-item" style="margin-bottom:10px;">
+          <div class="form-grid">
+            <label>Book<input value="${escapeAttr(q.book || '')}" onchange="questionBank[${i}].book=this.value;saveState();" /></label>
+            <label>Topic<input value="${escapeAttr(q.topic || '')}" onchange="questionBank[${i}].topic=this.value;saveState();" /></label>
+            <label>Question<input value="${escapeAttr(q.text || '')}" onchange="questionBank[${i}].text=this.value;saveState();" /></label>
+            <label>Correct Index (0-3)<input type="number" min="0" max="3" value="${Number(q.correct) || 0}" onchange="questionBank[${i}].correct=Number(this.value);saveState();" /></label>
+          </div>
+          <label style="display:block; color:var(--muted); font-size:0.85rem; margin-bottom:8px;">
+            Options (comma-separated)
+            <input style="width:100%; margin-top:4px;" value="${escapeAttr((q.options || []).join(', '))}" onchange="questionBank[${i}].options=this.value.split(',').map(s=>s.trim()).filter(Boolean);saveState();" />
+          </label>
+          <button class="danger" onclick="questionBank.splice(${i},1);saveState();renderStudioQuiz();">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function addStudioQuizItem() {
       questionBank.push({
-        book: Number(document.getElementById('nqBook').value),
-        topic: document.getElementById('nqTopic').value.trim(),
-        text: document.getElementById('nqText').value.trim(),
-        options: [
-          document.getElementById('nqOpt0').value.trim(),
-          document.getElementById('nqOpt1').value.trim(),
-          document.getElementById('nqOpt2').value.trim(),
-          document.getElementById('nqOpt3').value.trim()
-        ],
-        correct: Number(document.getElementById('nqCorrect').value),
-        explain: document.getElementById('nqExplain').value.trim()
+        book: studioEditingBook,
+        topic: 'Grammar',
+        text: '',
+        options: ['Option A', 'Option B', 'Option C', 'Option D'],
+        correct: 0,
+        explain: ''
       });
       saveState();
-      e.target.reset();
-      closeAddQuestionModal();
-      showToast(`Question added! Bank now has ${questionBank.length} items.`);
+      renderStudioQuiz();
     }
 
-    function exportCSV() {
-      const headers = ['Student Name', 'Cohort', 'Book Progress', 'Latest Quiz (%)', 'Game High Score', 'Status'];
-      const rows = studentsData.map(s => [
-        `"${s.name}"`,
-        `"${s.cohort}"`,
-        `"${s.book}"`,
-        s.quiz,
-        s.game,
-        s.quiz >= 70 ? 'Active' : 'Needs Review'
-      ]);
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    function exportLessonsJSON() {
+      const payload = {
+        lessons: grammarLessons,
+        exercises: exercisesData,
+        games: gameRounds,
+        quiz: questionBank
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jfltc-lessons.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported jfltc-lessons.json');
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!applyBundleData(parsed)) {
+            showToast('JSON missing lessons/exercises/games/quiz.');
+            return;
+          }
+          saveState();
+          initBookSelector();
+          renderLesson();
+          renderExercises();
+          renderQuiz();
+          renderTeacherMonitor();
+          showToast('Imported jfltc-lessons.json');
+        } catch (_) {
+          showToast('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportGradebookCSV() {
+      const rows = [['Name', 'Session', 'Score', 'Status']];
+      studentsData.forEach(s => rows.push([s.name, s.session, s.score, s.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = 'jfltc_gradebook.csv';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Gradebook exported as jfltc_gradebook.csv!');
+      showToast('Exported jfltc_gradebook.csv');
     }
 
-    function updateSidebarStats() {
-      const pts = gameScore + (completedExercises.size * 50) + (studentsData[0].quiz * 2);
-      document.getElementById('sidebarScoreBadge').textContent = `${pts} pts`;
-      document.getElementById('sidebarProgressBar').style.width = `${Math.min(100, Math.round(pts / 10))}%`;
-    }
-
-    /* =========================================================================
-       INIT
-       ========================================================================= */
-    window.addEventListener('DOMContentLoaded', () => {
-      // Mobile menu wiring
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.remove('-translate-x-full');
-        document.getElementById('sidebarBackdrop').classList.remove('hidden');
-      });
-      document.getElementById('sidebarBackdrop').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebarBackdrop').classList.add('hidden');
-      });
-
-      // Cohort selector wiring
-      const cohortSelect = document.getElementById('cohortSelect');
-      if (cohortSelect) {
-        cohortSelect.addEventListener('change', (e) => {
-          currentCohort = e.target.value;
-          document.getElementById('profileSub').textContent = `${currentRole === 'student' ? 'Student' : 'Admin'} • ${currentCohort}`;
-          if (currentTab === 'teacher') renderTeacherTable();
-        });
-      }
-
-      loadState();
-      document.getElementById('gameHighScore').textContent = gameHighScore;
+    function resetDefaults() {
+      localStorage.removeItem(CUSTOM_LESSONS_KEY);
+      grammarLessons = structuredClone(defaultGrammarLessons);
+      exercisesData = structuredClone(defaultExercises);
+      gameRounds = structuredClone(defaultGameRounds);
+      questionBank = structuredClone(defaultQuiz);
+      currentBook = 'Book 1';
+      studioEditingBook = 'Book 1';
+      saveState();
       initBookSelector();
+      renderLesson();
       renderExercises();
-      loadGameRound();
-      updateSidebarStats();
-      switchTab('explain');
+      renderQuiz();
+      renderTeacherMonitor();
+      showToast('Reset to default lessons.');
+    }
+
+    function capitalize(s) {
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState().then(() => {
+        initBookSelector();
+        renderLesson();
+        renderExercises();
+        loadGameRound();
+        renderQuiz();
+        updateSidebarStats();
+        switchTab('explain');
+      });
     });
   </script>
 </body>
